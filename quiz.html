@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你是哪一種爵士聽眾？｜爵士101</title>
+<meta name="description" content="六題，測出你的爵士性格。每一型都附一個樂手的故事、一張入門專輯，還有台北哪裡聽得到。">
+<meta property="og:title" content="你是哪一種爵士聽眾？｜爵士101"><meta property="og:description" content="六題，測出你的爵士性格。每一型都附一個樂手的故事、一張入門專輯，還有台北哪裡聽得到。">
+<style>
+:root{--bg:#faf8f4;--card:#ffffff;--ink:#1d1d1f;--mute:#6e6e73;--acc:#a97a2b;--acc2:#172033;--line:#e3e1dc;
+--font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+.top{max-width:560px;margin:0 auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.top a{text-decoration:none;font-weight:600;color:var(--ink)}
+.wrap{max-width:560px;margin:0 auto;padding:20px 20px 60px}
+.hero h1{font-size:30px;line-height:1.3;letter-spacing:-.01em;margin:18px 0 10px}
+.hero p{color:var(--mute)}
+.kick{display:inline-block;font-size:13px;letter-spacing:.08em;color:var(--acc);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:var(--card);border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:600;cursor:pointer;margin-top:22px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .35s}
+.qn{font-size:13px;color:var(--mute);letter-spacing:.06em}
+.q h2{font-size:24px;line-height:1.4;margin:6px 0 18px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;font-size:17px;color:var(--ink);cursor:pointer;transition:transform .12s,border-color .12s}
+.opt:active{transform:scale(.98)}
+.opt:hover{border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;margin-top:16px}
+.res .emo{font-size:54px;line-height:1}
+.res h2{font-size:30px;margin:10px 0 4px}
+.res .tag{color:var(--acc);font-weight:600}
+.sec{margin-top:20px}
+.sec b{display:block;font-size:13px;letter-spacing:.08em;color:var(--acc2);margin-bottom:4px}
+.sec ul{padding-left:1.1em}
+.sec li{margin:4px 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.all{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.all button{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:15px;cursor:pointer;color:var(--ink);text-align:left}
+.all button em{font-style:normal;font-size:22px;display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{max-width:560px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:var(--mute)}
+.fade{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style></head><body>
+<div class="top"><a href="index.html">爵士101</a><span>6 題・30 秒</span></div>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<footer>爵士101 由 Jim 在台北整理。故事都附出處，查不到的不寫；店家資訊整理於 2026-12，出發前請看各店最新公告。IG <a href="https://www.instagram.com/jazz101tw/">@jazz101tw</a></footer>
+<script>
+const D={"kick": "爵士101・30 秒測驗", "title": "你是哪一種爵士聽眾？", "intro": "六題，測出你的爵士性格。每一型都附一個樂手的故事、一張入門專輯，還有台北哪裡聽得到。", "lab": {"story": "你這型的代表人物", "start": "從這裡開始聽", "taipei": "在台北去哪聽"}, "note": "各店每晚節目不同，出發前先看店家 IG 或官網；多數是入場費含一杯飲料或低消。", "shareline": "你是哪一型？30 秒測一下👉", "cta": "玩完了？留言告訴我你是哪一型。還想多聽一點，去玩<a href=\"rhythm.html\">九種節奏遊戲</a>。", "qs": [{"q": "週五晚上，你比較想去哪？", "a": [["有人在跳舞、很熱鬧的地方", "swing"], ["看厲害的人互相較勁", "bop"], ["找個角落安靜坐著", "cool"], ["沒去過、聽說很新的地方", "fusion"]]}, {"q": "選一個你最想聽到的聲音", "a": [["一整排小號一起吹", "swing"], ["薩克斯風飆得飛快", "bop"], ["一支小號輕輕地吹", "cool"], ["合成器加電貝斯", "fusion"]]}, {"q": "聽到喜歡的歌，你的身體會？", "a": [["腳開始打拍子", "swing"], ["腦袋在想他怎麼做到的", "bop"], ["眼睛閉起來", "cool"], ["跟著點頭", "fusion"]]}, {"q": "理想的一杯是？", "a": [["大家一起分一壺啤酒", "swing"], ["一杯不加冰的威士忌", "bop"], ["一杯紅酒慢慢喝", "cool"], ["菜單上沒喝過的調酒", "fusion"]]}, {"q": "你最受不了一首歌？", "a": [["太悶", "swing"], ["太簡單", "bop"], ["太吵", "cool"], ["太老派", "fusion"]]}, {"q": "只能帶一個朋友去，你帶誰？", "a": [["最會炒熱氣氛的那個", "swing"], ["最懂音樂的那個", "bop"], ["最能安靜陪你的那個", "cool"], ["什麼都想試的那個", "fusion"]]}], "types": {"swing": {"emo": "🎺", "name": "搖擺派", "tag": "音樂是拿來動的", "story": "1936 年，製作人 John Hammond 在收音機裡聽到一支從堪薩斯城轉播的樂團，馬上跑去找他們。團長是 Count Basie。這個樂團很多曲子沒有寫成譜，是團員在台上用耳朵互相丟樂句、記在腦子裡，叫做 head arrangement。", "start": ["入門專輯：Count Basie《The Atomic Mr. Basie》（1958）", "第一次去：坐靠近舞台的位置，獨奏結束可以直接鼓掌，不用等整首結束"], "taipei": ["台北藍調 Blue Note Taipei：挑有大樂團或搖擺曲目的晚上", "Rev-Now：2025 台北爵士音樂節請來紐奧良風格樂團演出的場地"]}, "bop": {"emo": "🎷", "name": "咆勃派", "tag": "你來看的是高手過招", "story": "據說十幾歲的 Charlie Parker 在堪薩斯城的即興場上吹到亂掉，鼓手 Jo Jones 把一片銅鈸丟到他腳邊，等於叫他下台。他回家苦練，幾年後到了紐約，和小號手 Dizzy Gillespie 一起把爵士吹得又快又複雜，這就是咆勃（bebop）。", "start": ["入門專輯：Sonny Rollins《Saxophone Colossus》（1956）", "第一次去：盯著樂手的眼神，誰要接下一段獨奏，常常是一個眼神就交棒"], "taipei": ["Sappho Live Jazz：小空間，離樂手很近，適合看獨奏", "台北藍調 Blue Note Taipei：每晚都有現場，挑四重奏、五重奏的場次"]}, "cool": {"emo": "🌙", "name": "酷派", "tag": "安靜，但很深", "story": "1959 年，Miles Davis 帶著幾張簡單的草稿走進錄音室，很多段落樂手是到了現場才看到。兩次錄音完成的《Kind of Blue》沒有炫技、留了很多空白，後來常被說是史上最暢銷的爵士專輯之一。", "start": ["入門專輯：Miles Davis《Kind of Blue》（1959）", "第一次去：一個人去完全沒問題，點一杯坐吧台，演奏時聊天小聲一點"], "taipei": ["女巫店：舞台、咖啡、酒吧在一起，可以安靜坐著聽", "Dixielane 迪士巷咖啡：常有人聲加鋼琴這類小編制"]}, "fusion": {"emo": "🎹", "name": "融合派", "tag": "爵士不必很老派", "story": "1973 年，鋼琴手 Herbie Hancock 換上合成器、找來放克的節奏組，做了《Head Hunters》。很多老樂迷說這不是爵士，它卻成了當時最暢銷的爵士專輯之一。", "start": ["入門專輯：Herbie Hancock《Head Hunters》（1973）", "第一次去：先看當晚是哪個樂團，挑名字裡有 funk、groove 或跨界的場次"], "taipei": ["ONYX Jazz Club（西門町）：從標準曲到實驗跨界都有", "SMEXY：2025 台北爵士音樂節的合作場地之一"]}}};
+const app=document.getElementById('app');
+let i=0,score={};
+const esc=s=>s;
+function intro(){
+  app.innerHTML=`<section class="hero fade"><span class="kick">${D.kick}</span><h1>${D.title}</h1><p>${D.intro}</p>
+  <button class="btn" id="go">開始測驗</button></section>`;
+  document.getElementById('go').onclick=()=>{i=0;score={};q();};
+}
+function q(){
+  const Q=D.qs[i];
+  app.innerHTML=`<section class="q fade"><div class="qn">第 ${i+1} / ${D.qs.length} 題</div>
+  <div class="bar"><i style="width:${i/D.qs.length*100}%"></i></div><h2>${Q.q}</h2>
+  ${Q.a.map((a,k)=>`<button class="opt" data-t="${a[1]}">${a[0]}</button>`).join('')}</section>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const t=b.dataset.t;score[t]=(score[t]||0)+1;i++;
+    if(i<D.qs.length)q();else{let best=Object.keys(D.types)[0];
+      for(const k of Object.keys(D.types))if((score[k]||0)>(score[best]||0))best=k;
+      location.hash=best;show(best);}});
+}
+function show(k){
+  const T=D.types[k];if(!T){intro();return;}
+  app.innerHTML=`<section class="res fade"><span class="kick">你的結果</span>
+  <div class="card"><div class="emo">${T.emo}</div><h2>${T.name}</h2><div class="tag">${T.tag}</div>
+  <div class="sec"><b>${D.lab.story}</b><p>${T.story}</p></div>
+  <div class="sec"><b>${D.lab.start}</b><ul>${T.start.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="sec"><b>${D.lab.taipei}</b><ul>${T.taipei.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <p class="note">${D.note}</p></div>
+  <div class="row"><button class="btn" id="sh">分享我的結果</button><button class="btn ghost" id="re">再測一次</button></div>
+  <div class="sec"><b>看看其他型</b><div class="all">${Object.entries(D.types).map(([kk,t])=>`<button data-k="${kk}"><em>${t.emo}</em>${t.name}</button>`).join('')}</div></div>
+  <div class="sec"><p>${D.cta}</p></div></section>`;
+  window.scrollTo(0,0);
+  document.getElementById('re').onclick=()=>{location.hash='';i=0;score={};q();};
+  app.querySelectorAll('.all button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k;show(b.dataset.k);});
+  document.getElementById('sh').onclick=async()=>{
+    const url=location.href.split('#')[0]+'#'+k, text=`我是「${T.name}」${T.emo} ${D.shareline}`;
+    try{if(navigator.share){await navigator.share({title:D.title,text,url});return;}}catch(e){return;}
+    try{await navigator.clipboard.writeText(text+' '+url);toast('已複製，貼給朋友吧');}catch(e){toast(url);}
+  };
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200);}
+const h=location.hash.slice(1);if(h&&D.types[h])show(h);else intro();
+</script></body></html>
