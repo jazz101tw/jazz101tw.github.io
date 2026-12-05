@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爵士百大歌單｜爵士101</title>
+<meta name="description" content="如果爵士樂有百大歌單：10 個時代 × 每章 10 首，從 1923 到 2023，每一首都附上為什麼值得聽。">
+<meta property="og:title" content="爵士百大歌單｜爵士101">
+<meta property="og:description" content="10 個時代 × 每章 10 首，從 1923 到 2023 的 100 首爵士。">
+<meta property="og:image" content="https://jazz101tw.github.io/img/top100-hero.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* Tier 1 Expressive · Music & Culture Editorial Feature · Hero: Full-bleed midnight-brass photograph above oversized display headline + single emphasis numeral 100 · Section order: Thesis & 4 Pillars Table -> Decade Distribution SVG Bar Chart -> Chapters 1-3 -> Full-bleed Pull Quote Band -> Chapters 4-6 -> Studio Reel-to-Reel Editorial Photo -> Chapters 7-10 -> 2D Chapter Positioning Scatter SVG -> Content Series Packaging Blueprint Table -> Sources · Fonts: Playfair Display + Noto Serif TC (display & callouts) + Noto Sans TC (body) + JetBrains Mono (data/ticks >=12px) · Palette: Midnight Charcoal #0E1117, Warm Ivory #F5F2EB, Brass Gold #E5A93B / #F2C464, Blue Note Cerulean #5FA8D3 / #8CC8EB · Image radius: 0px · Emphasis moment: Giant 100 numeral · Signature element: Full-bleed brass-ink pull quote band · Charts: Vertical Decade Bar Chart + 2D Quadrant Scatter Plot */
+
+:root {
+  --paper: #0E1117;
+  --ink: #F5F2EB;
+  --ink2: #D8D3C8;
+  --mute: #A8A399;
+  --hair: #2A303C;
+  --accent: #E5A93B;
+  --accent-text: #F2C464;
+  --accent-2: #5FA8D3;
+  --accent-2-text: #8CC8EB;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 196, 100, 0.45);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--accent-text);
+}
+
+/* Full-bleed Hero Photo */
+.hero-bleed {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.hero-bleed img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 0;
+}
+
+/* Fluid Page Container */
+.page {
+  width: 100%;
+  padding: 68px clamp(24px, 10.4vw, 112px) 92px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.col-full { grid-column: 1 / -1; }
+.col-main { grid-column: 1 / span 8; }
+.col-indent { grid-column: 3 / span 10; }
+.col-left-4 { grid-column: 1 / span 4; }
+.col-right-8 { grid-column: 5 / span 8; }
+.col-left-5 { grid-column: 1 / span 5; }
+.col-right-7 { grid-column: 6 / span 7; }
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Hero Headline & Emphasis Numeral */
+.hero-head {
+  padding-bottom: 56px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.hero-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: end;
+}
+
+.hero-title-wrap {
+  grid-column: 1 / span 9;
+}
+
+.hero-numeral-wrap {
+  grid-column: 10 / span 3;
+  text-align: right;
+}
+
+h1 {
+  font-family: 'Noto Serif TC', 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero-numeral {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(5.5rem, 11vw, 9.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  display: block;
+}
+
+.hero-numeral-cap {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--mute);
+  line-height: 1.4;
+}
+
+.deck {
+  margin-top: 28px;
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  line-height: 1.72;
+  color: var(--ink2);
+  max-width: 64ch;
+}
+
+/* Sections */
+.sec {
+  margin-top: 114px;
+}
+
+.sec-tight {
+  margin-top: 84px;
+}
+
+h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--ink2);
+  margin-bottom: 18px;
+  font-size: 1.02rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Open Multi-Column Strip (0 cards) */
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.strip-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+
+.strip-num {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Open Tables (max 2 in this report) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 28px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.96rem;
+}
+
+thead th {
+  font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 12px 16px 12px 0;
+  border-bottom: 2px solid var(--hair);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+tbody td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td.num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+/* Figures & Charts */
+figure {
+  margin: 0;
+  width: 100%;
+}
+
+.fig-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.38;
+  color: var(--ink);
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--mute);
+  line-height: 1.55;
+}
+
+/* Full-Bleed Pull Quote Band (max 1) */
+.quote-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: #161B24;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 72px clamp(24px, 10.4vw, 112px);
+  margin-top: 114px;
+}
+
+.quote-band blockquote {
+  font-family: 'Noto Serif TC', 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+  line-height: 1.42;
+  color: var(--ink);
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.quote-band .quote-attr {
+  margin-top: 22px;
+  font-size: 0.95rem;
+  color: var(--accent-text);
+}
+
+/* Chapter Blocks & Open Ranked Track Lists */
+.chapter {
+  margin-top: 76px;
+  padding-top: 32px;
+  border-top: 2px solid var(--hair);
+}
+
+.chapter-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+
+.chapter-title-box {
+  grid-column: 1 / span 5;
+}
+
+.chapter-intro-box {
+  grid-column: 6 / span 7;
+}
+
+.chapter-era {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--accent-text);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.track-list li {
+  display: grid;
+  grid-template-columns: 48px minmax(210px, 3.2fr) 5fr;
+  column-gap: 20px;
+  padding: 15px 0;
+  border-top: 1px solid var(--hair);
+  align-items: baseline;
+}
+
+.track-list li:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+
+.t-no {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.t-meta {
+  line-height: 1.48;
+}
+
+.t-song {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.t-artist {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--mute);
+  margin-top: 2px;
+}
+
+.t-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent-2-text);
+  white-space: nowrap;
+  margin-left: 6px;
+}
+
+.t-why {
+  font-size: 0.96rem;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+
+/* Sources Open Numbered List */
+.sources-list {
+  list-style: none;
+  counter-reset: src;
+  margin-top: 20px;
+  max-width: 72ch;
+}
+
+.sources-list li {
+  counter-increment: src;
+  position: relative;
+  padding-left: 34px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-top: 1px solid var(--hair);
+  color: var(--ink2);
+  font-size: 0.94rem;
+}
+
+.sources-list li::before {
+  content: counter(src, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--accent-text);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-title-wrap, .hero-numeral-wrap,
+  .col-main, .col-indent, .col-left-4, .col-right-8,
+  .col-left-5, .col-right-7,
+  .chapter-title-box, .chapter-intro-box {
+    grid-column: 1 / -1;
+  }
+  .hero-numeral-wrap {
+    text-align: left;
+    margin-top: 24px;
+  }
+  .strip-3 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .track-list li {
+    grid-template-columns: 40px 1fr;
+    row-gap: 6px;
+  }
+  .t-why {
+    grid-column: 2 / -1;
+  }
+}
+
+.sitebar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,40px);background:#0B0E13;border-bottom:1px solid var(--hair);font-size:.92rem}
+.sitebar a{color:var(--ink);text-decoration:none}.sitebar a b{color:var(--accent-text)}
+.sitebar nav{display:flex;gap:18px;flex-wrap:wrap}.sitebar nav a{color:var(--mute)}
+.sitebar a:focus-visible,a:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.hero-cap{font-size:.78rem;color:var(--mute);padding:6px clamp(16px,4vw,40px) 0}
+.endnote{margin-top:84px;padding-top:28px;border-top:2px solid var(--accent);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
+.endnote p{margin:0}
+@media (max-width:600px){.page{padding-left:16px;padding-right:16px}.quote-band{padding-left:16px;padding-right:16px}.table-wrap table{min-width:560px}}
+</style>
+</head>
+<body>
+<header class="sitebar"><a href="index.html"><b>爵士101</b>｜慢慢聽</a><nav><a href="index.html#stories">故事</a><a href="shorts.html">一分鐘故事</a><a href="people.html">樂手</a></nav></header>
+
+<div class="hero-bleed">
+  <img src="img/top100-hero.jpg" alt="午夜藍爵士俱樂部中擺放在平台鋼琴與黑膠唱片旁的黃銅次中音薩克斯風">
+</div>
+
+<main class="page">
+
+  <header class="hero-head">
+    <div class="hero-split">
+      <div class="hero-title-wrap">
+        <h1>如果爵士樂有百大歌單，這 100 首就是一整個世紀的即興地圖</h1>
+      </div>
+      <div class="hero-numeral-wrap">
+        <span class="hero-numeral">100</span>
+        <span class="hero-numeral-cap">10 大流派章節 × 每章 10 首<br>橫跨 1923–2023 年</span>
+      </div>
+    </div>
+    <p class="deck">
+      串流排行和樂評票選各有偏好：只看熱門榜，1959 年那幾張經典專輯就會佔掉半張名單。這份歌單把一百年切成 10 個時代，每章 10 首，從紐奧良舞池一路聽到倫敦、東京的新一代。每一首都附上為什麼值得聽。
+    </p>
+  </header>
+
+  
+  <section class="sec">
+    <div class="grid">
+      <div class="col-left-4">
+        <h2>為什麼是這 100 首，而不是單純的熱門榜？</h2>
+      </div>
+      <div class="col-right-8 measure">
+        <p>
+          參考 <a href="https://www.jazz24.org/the-jazz-100" target="_blank" rel="noopener noreferrer">Jazz24 聽眾票選百大爵士名曲</a>、爵士史學家 Ted Gioia 的權威工具書 <a href="https://books.google.com/books/about/The_Jazz_Standards.html?id=oPuMQx9GZVcC" target="_blank" rel="noopener noreferrer">The Jazz Standards</a>，以及 <a href="https://npr.brightspotcdn.com/legacy/sites/kuer/files/BuildingAJazzLibrary.pdf" target="_blank" rel="noopener noreferrer">NPR 基礎爵士唱片庫</a> 後，會發現一個關鍵現象：大眾票選容易過度集中於 1950–60 年代的冷調抒情與搖擺經典，而學院派書單則偏重 1940 年代以前的標準曲目，忽略了融合爵士、拉丁跨界與千禧年後的當代浪潮。
+        </p>
+        <p>
+          所以這份歌單用四個標準來選，並刻意排成<strong>「10 章 × 10 首」</strong>：一天聽一首，一章就是十天；聽完一章，就走完爵士的一個時代。
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>選曲維度</th>
+            <th>核心判斷標準</th>
+            <th>代表曲目範例</th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>歷史轉折點</td>
+            <td>改寫樂器編制、錄音技術或曲式規則的「第一槍」</td>
+            <td>West End Blues、Ko-Ko、So What、Bitches Brew</td>
+          </tr>
+          <tr>
+            <td>和聲與節奏革命</td>
+            <td>創造出讓後世樂手苦練數十年的新語法或拍號</td>
+            <td>Giant Steps、Take Five、Afro Blue、Donna Lee</td>
+          </tr>
+          <tr>
+            <td>跨界破圈影響力</td>
+            <td>打進主流流行榜、電影、嘻哈採樣或全球次文化</td>
+            <td>The Girl from Ipanema、Fly Me to the Moon、Chameleon、Aruarian Dance</td>
+          </tr>
+          <tr>
+            <td>故事張力與翻唱生命</td>
+            <td>背後有極強的人物戲劇性、錄音室意外或社會歷史</td>
+            <td>Strange Fruit、Mack the Knife（柏林現場）、The Sidewinder、The Köln Concert</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  
+  <section class="sec">
+    <figure>
+      <div class="fig-title">1950 至 1960 年代囊括 55 首百大經典，其中光是 1959 一年就誕生了 13 首神曲</div>
+      <svg viewBox="0 0 700 400" width="100%" role="img" aria-label="爵士百大歌單各年代分佈長條圖">
+        
+        <line x1="64" y1="330" x2="670" y2="330" stroke="#2A303C" stroke-width="1.5"/>
+        <line x1="64" y1="250" x2="670" y2="250" stroke="#2A303C" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="64" y1="170" x2="670" y2="170" stroke="#2A303C" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="64" y1="90"  x2="670" y2="90"  stroke="#2A303C" stroke-width="1" stroke-dasharray="3 4"/>
+
+        
+        <text x="52" y="335" text-anchor="end" fill="#A8A399" font-family="JetBrains Mono, monospace" font-size="13">0</text>
+        <text x="52" y="255" text-anchor="end" fill="#A8A399" font-family="JetBrains Mono, monospace" font-size="13">10</text>
+        <text x="52" y="175" text-anchor="end" fill="#A8A399" font-family="JetBrains Mono, monospace" font-size="13">20</text>
+        <text x="52" y="95"  text-anchor="end" fill="#A8A399" font-family="JetBrains Mono, monospace" font-size="13">30</text>
+        <text x="64" y="54" fill="#A8A399" font-family="Noto Sans TC, sans-serif" font-size="13">入選曲目數（總計 100 首）</text>
+
+        
+        
+        <rect x="84"  y="290" width="44" height="40"  fill="#5FA8D3"/>
+        <text x="106" y="280" text-anchor="middle" fill="#8CC8EB" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">5</text>
+        <text x="106" y="356" text-anchor="middle" fill="#D8D3C8" font-family="JetBrains Mono, monospace" font-size="13">1920s</text>
+
+        
+        <rect x="158" y="282" width="44" height="48"  fill="#5FA8D3"/>
+        <text x="180" y="272" text-anchor="middle" fill="#8CC8EB" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">6</text>
+        <text x="180" y="356" text-anchor="middle" fill="#D8D3C8" font-family="JetBrains Mono, monospace" font-size="13">1930s</text>
+
+        
+        <rect x="232" y="258" width="44" height="72"  fill="#5FA8D3"/>
+        <text x="254" y="248" text-anchor="middle" fill="#8CC8EB" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">9</text>
+        <text x="254" y="356" text-anchor="middle" fill="#D8D3C8" font-family="JetBrains Mono, monospace" font-size="13">1940s</text>
+
+        
+        <rect x="306" y="122" width="44" height="208" fill="#E5A93B"/>
+        <text x="328" y="112" text-anchor="middle" fill="#F2C464" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500">26</text>
+        <text x="328" y="356" text-anchor="middle" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500">1950s</text>
+
+        
+        <rect x="380" y="98"  width="44" height="232" fill="#E5A93B"/>
+        <text x="402" y="88"  text-anchor="middle" fill="#F2C464" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500">29</text>
+        <text x="402" y="356" text-anchor="middle" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500">1960s</text>
+
+        
+        <rect x="454" y="218" width="44" height="112" fill="#5FA8D3"/>
+        <text x="476" y="208" text-anchor="middle" fill="#8CC8EB" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">14</text>
+        <text x="476" y="356" text-anchor="middle" fill="#D8D3C8" font-family="JetBrains Mono, monospace" font-size="13">1970s</text>
+
+        
+        <rect x="528" y="306" width="44" height="24"  fill="#5FA8D3"/>
+        <text x="550" y="296" text-anchor="middle" fill="#8CC8EB" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">3</text>
+        <text x="550" y="356" text-anchor="middle" fill="#D8D3C8" font-family="JetBrains Mono, monospace" font-size="13">80–90s</text>
+
+        
+        <rect x="602" y="266" width="44" height="64"  fill="#5FA8D3"/>
+        <text x="624" y="256" text-anchor="middle" fill="#8CC8EB" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">8</text>
+        <text x="624" y="356" text-anchor="middle" fill="#D8D3C8" font-family="JetBrains Mono, monospace" font-size="13">2000s+</text>
+
+        
+        <line x1="350" y1="68" x2="380" y2="68" stroke="#E5A93B" stroke-width="1.5"/>
+        <text x="438" y="64" fill="#F2C464" font-family="Noto Sans TC, sans-serif" font-size="14">黃金二十年合計 55 首</text>
+        <text x="438" y="83" fill="#A8A399" font-family="Noto Sans TC, sans-serif" font-size="13">硬咆哮、酷派、調式與自由爵士同步爆發</text>
+      </svg>
+      <figcaption>統計基準：本歌單 100 首爵士代表作首次經典錄音或發行年份（5 + 6 + 9 + 26 + 29 + 14 + 3 + 8 = 100）。</figcaption>
+    </figure>
+  </section>
+
+  
+  <section class="sec">
+    <h2>完整百大歌單與選曲理由：從紐奧良舞池到倫敦當代浪潮</h2>
+    <p class="measure">
+      以下 100 首依「流派與歷史演進」分為 10 個章節。年份以該版本最具歷史影響力的錄音或發行年份為準，每首都附上選它的理由。
+    </p>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 01 · 1923–1941</span>
+          <h3>紐奧良與搖擺大樂團</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>這是爵士樂屬於「身體與舞池」的時代。從紐奧良街頭的集體即興，到 Louis Armstrong 確立個人獨奏地位，再到搖擺大樂團征服卡內基音樂廳，這 10 首是爵士成為美國流行文化霸主的起點。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">001</span><div class="t-meta"><span class="t-song">Dippermouth Blues</span><span class="t-artist">King Oliver's Creole Jazz Band<span class="t-year">1923</span></span></div><div class="t-why">紐奧良集體即興的經典錄音樣本，也是年輕 Louis Armstrong 首次留下歷史足跡的起點。</div></li>
+        <li><span class="t-no">002</span><div class="t-meta"><span class="t-song">Rhapsody in Blue</span><span class="t-artist">George Gershwin &amp; Paul Whiteman<span class="t-year">1924</span></span></div><div class="t-why">打破古典交響與爵士邊界的歷史時刻，開場單簧管滑音正式將爵士語彙帶進主流音樂廳。</div></li>
+        <li><span class="t-no">003</span><div class="t-meta"><span class="t-song">St. Louis Blues</span><span class="t-artist">Bessie Smith feat. Louis Armstrong<span class="t-year">1925</span></span></div><div class="t-why">藍調皇后與小號巨匠的世紀對話，確立「藍調情感」永遠是爵士樂最深層的靈魂底色。</div></li>
+        <li><span class="t-no">004</span><div class="t-meta"><span class="t-song">West End Blues</span><span class="t-artist">Louis Armstrong &amp; His Hot Five<span class="t-year">1928</span></span></div><div class="t-why">開場 15 秒無伴奏小號華彩徹底改寫音樂史，宣告「個人即興獨奏」成為爵士藝術的核心。</div></li>
+        <li><span class="t-no">005</span><div class="t-meta"><span class="t-song">Ain't Misbehavin'</span><span class="t-artist">Fats Waller<span class="t-year">1929</span></span></div><div class="t-why">跨步鋼琴（Stride Piano）的幽默與律動典範，證明高難度技巧也能充滿戲劇娛樂性。</div></li>
+        <li><span class="t-no">006</span><div class="t-meta"><span class="t-song">It Don't Mean a Thing (If It Ain't Got That Swing)</span><span class="t-artist">Duke Ellington<span class="t-year">1932</span></span></div><div class="t-why">直接為整個「搖擺樂時代」定名的宣言之作，展現Ellington 為每位團員量身寫譜的管弦色彩。</div></li>
+        <li><span class="t-no">007</span><div class="t-meta"><span class="t-song">Minor Swing</span><span class="t-artist">Django Reinhardt &amp; Stéphane Grappelli<span class="t-year">1937</span></span></div><div class="t-why">歐洲吉普賽爵士的不朽圖騰，左手因火災只剩三指靈活卻彈出改寫爵士吉他史的傳奇。</div></li>
+        <li><span class="t-no">008</span><div class="t-meta"><span class="t-song">One O'Clock Jump</span><span class="t-artist">Count Basie Orchestra<span class="t-year">1937</span></span></div><div class="t-why">堪薩斯城搖擺的極致留白美學，靠精簡反覆樂段（Riff）與精準律動引爆全場舞池能量。</div></li>
+        <li><span class="t-no">009</span><div class="t-meta"><span class="t-song">Sing, Sing, Sing (With a Swing)</span><span class="t-artist">Benny Goodman<span class="t-year">1938</span></span></div><div class="t-why">卡內基音樂廳現場的搖擺高峰，Gene Krupa 狂野的戰鼓節奏讓爵士成為當時的「搖滾樂」。</div></li>
+        <li><span class="t-no">010</span><div class="t-meta"><span class="t-song">Take the "A" Train</span><span class="t-artist">Duke Ellington<span class="t-year">1941</span></span></div><div class="t-why">Billy Strayhorn 創作的Ellington 樂團招牌曲，乘著紐約地鐵奔向哈林區爵士黃金年代的象徵。</div></li>
+      </ol>
+    </div>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 02 · 1939–1962</span>
+          <h3>咆哮樂革命</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>二戰前後，一群年輕黑人樂手拒絕再當白人舞池的背景伴奏。他們在深夜俱樂部裡加快速度、堆疊複雜和聲，把爵士從「娛樂舞曲」推升成需要專注聆聽的「現代藝術」。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">011</span><div class="t-meta"><span class="t-song">Body and Soul</span><span class="t-artist">Coleman Hawkins<span class="t-year">1939</span></span></div><div class="t-why">幾乎拋棄原曲旋律、純粹依循和弦進行即興的三分鐘獨奏，預告現代爵士正式誕生。</div></li>
+        <li><span class="t-no">012</span><div class="t-meta"><span class="t-song">A Night in Tunisia</span><span class="t-artist">Dizzy Gillespie<span class="t-year">1946</span></span></div><div class="t-why">把異國旋律線、非洲古巴節奏與咆哮樂高速樂句融合，成為無數爵士樂手的必練經典。</div></li>
+        <li><span class="t-no">013</span><div class="t-meta"><span class="t-song">Ko-Ko</span><span class="t-artist">Charlie Parker<span class="t-year">1945</span></span></div><div class="t-why">以極速節奏與高密度半音階顛覆〈Cherokee〉和弦，是咆哮樂最具震撼力的歷史分水嶺。</div></li>
+        <li><span class="t-no">014</span><div class="t-meta"><span class="t-song">Ornithology</span><span class="t-artist">Charlie Parker<span class="t-year">1946</span></span></div><div class="t-why">借用〈How High the Moon〉和弦改寫成全新旋律（Contrafact），樹立咆哮樂作曲教科書。</div></li>
+        <li><span class="t-no">015</span><div class="t-meta"><span class="t-song">'Round Midnight</span><span class="t-artist">Thelonious Monk<span class="t-year">1947</span></span></div><div class="t-why">爵士史上被翻唱最多次的爵士原創曲，充滿稜角、不協和張力與午夜孤寂感。</div></li>
+        <li><span class="t-no">016</span><div class="t-meta"><span class="t-song">Straight, No Chaser</span><span class="t-artist">Thelonious Monk<span class="t-year">1951</span></span></div><div class="t-why">看似單純的藍調卻暗藏反拍位移陷阱，展現Monk 「用錯音彈出對的味道」的幽默哲學。</div></li>
+        <li><span class="t-no">017</span><div class="t-meta"><span class="t-song">Bouncing with Bud</span><span class="t-artist">Bud Powell<span class="t-year">1949</span></span></div><div class="t-why">將 Charlie Parker 閃電般的薩克斯風語彙轉譯到鋼琴上，奠定現代爵士鋼琴演奏語法。</div></li>
+        <li><span class="t-no">018</span><div class="t-meta"><span class="t-song">Joy Spring</span><span class="t-artist">Clifford Brown &amp; Max Roach<span class="t-year">1954</span></span></div><div class="t-why">25 歲英年早逝的天才小號手代表作，以明亮無瑕的音色將咆哮樂推向優雅清澈的新境界。</div></li>
+        <li><span class="t-no">019</span><div class="t-meta"><span class="t-song">St. Thomas</span><span class="t-artist">Sonny Rollins<span class="t-year">1956</span></span></div><div class="t-why">將母親家鄉的加勒比海卡呂普索（Calypso）節奏融入薩克斯風即興，輕快卻結構嚴密。</div></li>
+        <li><span class="t-no">020</span><div class="t-meta"><span class="t-song">C Jam Blues</span><span class="t-artist">Oscar Peterson<span class="t-year">1962</span></span></div><div class="t-why">全曲主題僅用兩個音符構成，卻能演出千變萬化的張力，展現爵士鋼琴技巧的極致搖擺。</div></li>
+      </ol>
+    </div>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 03 · 1939–1967</span>
+          <h3>人聲與標準曲</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>對絕大多數普通聽眾來說，愛上爵士樂的第一扇門往往不是薩克斯風，而是「人聲」。這 10 首涵蓋了抗議之聲、現場救場傳奇與阿波羅登月情歌，是大眾記憶最深的爵士靈魂。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">021</span><div class="t-meta"><span class="t-song">Strange Fruit</span><span class="t-artist">Billie Holiday<span class="t-year">1939</span></span></div><div class="t-why">爵士史上最具震撼力的抗議歌曲，以冷冽克制的歌聲直面美國南方種族私刑的血淚傷痕。</div></li>
+        <li><span class="t-no">022</span><div class="t-meta"><span class="t-song">God Bless the Child</span><span class="t-artist">Billie Holiday<span class="t-year">1941</span></span></div><div class="t-why">因與母親金錢爭執而寫下的自傳式名曲，融合靈魂與藍調，定義了爵士女聲的情感深度。</div></li>
+        <li><span class="t-no">023</span><div class="t-meta"><span class="t-song">Unforgettable</span><span class="t-artist">Nat King Cole<span class="t-year">1951</span></span></div><div class="t-why">如絲絨般溫潤的嗓音與極致咬字，成為跨越爵士與流行樂壇的永恆情歌典範。</div></li>
+        <li><span class="t-no">024</span><div class="t-meta"><span class="t-song">My Funny Valentine</span><span class="t-artist">Chet Baker<span class="t-year">1954</span></span></div><div class="t-why">摒棄華麗技巧，以脆弱如耳語的歌聲與極簡小號，創造西岸酷派最令人心碎的孤獨美學。</div></li>
+        <li><span class="t-no">025</span><div class="t-meta"><span class="t-song">Summertime</span><span class="t-artist">Ella Fitzgerald &amp; Louis Armstrong<span class="t-year">1957</span></span></div><div class="t-why">天籟純淨與沙啞滄桑的巔峰合唱，將 Gershwin 歌劇詠嘆調轉化為爵士史上最溫柔的夏夜。</div></li>
+        <li><span class="t-no">026</span><div class="t-meta"><span class="t-song">Mack the Knife (Live in Berlin)</span><span class="t-artist">Ella Fitzgerald<span class="t-year">1960</span></span></div><div class="t-why">演出中徹底忘詞，卻臨場即興編詞並模仿 Louis Armstrong 救場，成為爵士現場最高教材。</div></li>
+        <li><span class="t-no">027</span><div class="t-meta"><span class="t-song">Georgia on My Mind</span><span class="t-artist">Ray Charles<span class="t-year">1960</span></span></div><div class="t-why">將黑人福音靈魂樂、藍調與爵士大樂團無縫融合，後來更被選為美國喬治亞州正式州歌。</div></li>
+        <li><span class="t-no">028</span><div class="t-meta"><span class="t-song">Lush Life</span><span class="t-artist">John Coltrane &amp; Johnny Hartman<span class="t-year">1963</span></span></div><div class="t-why">爵士史上最深沉的深夜情歌代表作，絲絨男中音與克制溫柔的薩克斯風達成完美平衡。</div></li>
+        <li><span class="t-no">029</span><div class="t-meta"><span class="t-song">Fly Me to the Moon</span><span class="t-artist">Frank Sinatra &amp; Count Basie<span class="t-year">1964</span></span></div><div class="t-why">Quincy Jones 操刀編曲，被阿波羅 10 號與 11 號太空人帶上月球的搖擺經典，徹底破圈全球。</div></li>
+        <li><span class="t-no">030</span><div class="t-meta"><span class="t-song">What a Wonderful World</span><span class="t-artist">Louis Armstrong<span class="t-year">1967</span></span></div><div class="t-why">在越戰與社會動盪年代逆勢而生的溫柔宣言，讓爵士的人文精神觸及全世界每一代聽眾。</div></li>
+      </ol>
+    </div>
+  </section>
+
+  
+  <aside class="quote-band">
+    <blockquote>
+      「爵士百大不是博物館裡落灰的標本清單，而是每一代樂手用即興回答時代問題的現場紀錄。」
+    </blockquote>
+    <div class="quote-attr">從 1928 年的獨奏誕生、1959 年的調式解放，到 1970 年代插上電源，每一次反叛都成了下個世代的經典。</div>
+  </aside>
+
+  
+  <section class="sec">
+    
+    <div class="chapter" style="margin-top:0; border-top:none; padding-top:0;">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 04 · 1949–1962</span>
+          <h3>酷派與西岸爵士</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>當咆哮樂越來越炙熱緊繃，另一派樂手選擇把音量降下來，引入古典對位、留白空間與奇數拍實驗。這 10 首奠定了現代咖啡館、室內樂感與鋼琴三重奏的聽覺審美。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">031</span><div class="t-meta"><span class="t-song">Boplicity</span><span class="t-artist">Miles Davis<span class="t-year">1949</span></span></div><div class="t-why">《Birth of the Cool》核心曲目，九重奏引入法國號與低音號，替冷靜細膩的酷派爵士定調。</div></li>
+        <li><span class="t-no">032</span><div class="t-meta"><span class="t-song">Bernie's Tune</span><span class="t-artist">Gerry Mulligan Quartet<span class="t-year">1952</span></span></div><div class="t-why">大膽拿掉鋼琴的「無鋼琴四重奏」，讓上低音薩克斯風與 Chet Baker 小號自由對位對話。</div></li>
+        <li><span class="t-no">033</span><div class="t-meta"><span class="t-song">Misty</span><span class="t-artist">Erroll Garner Trio<span class="t-year">1954</span></span></div><div class="t-why">不識五線譜的天才在飛機上看著雲霧寫出的夢幻抒情曲，成為爵士酒吧點播率最高的經典之一。</div></li>
+        <li><span class="t-no">034</span><div class="t-meta"><span class="t-song">Django</span><span class="t-artist">Modern Jazz Quartet<span class="t-year">1954</span></span></div><div class="t-why">致敬吉他大師 Django Reinhardt，將巴洛克室內樂的嚴謹對位與爵士藍調優雅結合。</div></li>
+        <li><span class="t-no">035</span><div class="t-meta"><span class="t-song">Poinciana</span><span class="t-artist">Ahmad Jamal<span class="t-year">1958</span></span></div><div class="t-why">徹底啟發 Miles Davis 的「留白大師」，證明刻意不彈出來的休止符比密集音符更有張力。</div></li>
+        <li><span class="t-no">036</span><div class="t-meta"><span class="t-song">Take Five</span><span class="t-artist">Dave Brubeck Quartet<span class="t-year">1959</span></span></div><div class="t-why">打破四拍慣例的 5/4 拍神曲，Paul Desmond 創作，成為史上首張破百萬銷量的爵士單曲。</div></li>
+        <li><span class="t-no">037</span><div class="t-meta"><span class="t-song">Blue Rondo à la Turk</span><span class="t-artist">Dave Brubeck Quartet<span class="t-year">1959</span></span></div><div class="t-why">以土耳其街頭 9/8 拍（2+2+2+3）無縫切換 4/4 搖擺，大舉拓展爵士的奇數拍疆界。</div></li>
+        <li><span class="t-no">038</span><div class="t-meta"><span class="t-song">Waltz for Debby</span><span class="t-artist">Bill Evans Trio<span class="t-year">1961</span></span></div><div class="t-why">Village Vanguard 現場奇蹟，打破鋼琴獨大、貝斯伴奏的階級，開創三方平等對話美學。</div></li>
+        <li><span class="t-no">039</span><div class="t-meta"><span class="t-song">Autumn Leaves</span><span class="t-artist">Bill Evans Trio<span class="t-year">1959</span></span></div><div class="t-why">收錄於《Portrait in Jazz》，細膩的立體聲互動奠定當代爵士鋼琴三重奏的聽覺典範。</div></li>
+        <li><span class="t-no">040</span><div class="t-meta"><span class="t-song">Cast Your Fate to the Wind</span><span class="t-artist">Vince Guaraldi Trio<span class="t-year">1962</span></span></div><div class="t-why">後來打造《史努比》配樂的鋼琴家，以陽光清澈的旋律讓爵士自然流進千家萬戶的日常客廳。</div></li>
+      </ol>
+    </div>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 05 · 1957–1966</span>
+          <h3>硬咆哮與靈魂爵士</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>為了把爵士重新帶回熱血沸騰的街頭與教會，東岸樂手在咆哮樂中灌注濃厚的藍調、福音與節奏藍調能量。這 10 首代表了 Blue Note 廠牌的黃金美學，也是最容易讓人跟著點頭的爵士樂。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">041</span><div class="t-meta"><span class="t-song">Blue Train</span><span class="t-artist">John Coltrane<span class="t-year">1957</span></span></div><div class="t-why">Blue Note 廠牌最具代表性的硬咆哮專輯同名曲，聽見Coltrane 蓄勢待發、銳利如刀的音牆雛形。</div></li>
+        <li><span class="t-no">042</span><div class="t-meta"><span class="t-song">Moanin'</span><span class="t-artist">Art Blakey &amp; The Jazz Messengers<span class="t-year">1958</span></span></div><div class="t-why">Bobby Timmons 寫下的福音呼叫回應（Call-and-Response）神曲，硬咆哮最具辨識度的招牌。</div></li>
+        <li><span class="t-no">043</span><div class="t-meta"><span class="t-song">Autumn Leaves</span><span class="t-artist">Cannonball Adderley feat. Miles Davis<span class="t-year">1958</span></span></div><div class="t-why">《Somethin' Else》開場即巔峰，極簡前奏與酷冷小號、熱情中音薩克斯風的完美化學反應。</div></li>
+        <li><span class="t-no">044</span><div class="t-meta"><span class="t-song">Goodbye Pork Pie Hat</span><span class="t-artist">Charles Mingus<span class="t-year">1959</span></span></div><div class="t-why">悼念薩克斯風巨匠 Lester Young 的深沉輓歌，兼具古典作曲深度與原始藍調的情感張力。</div></li>
+        <li><span class="t-no">045</span><div class="t-meta"><span class="t-song">Better Git It in Your Soul</span><span class="t-artist">Charles Mingus<span class="t-year">1959</span></span></div><div class="t-why">將黑人教會的拍手、吶喊與狂喜直接搬進爵士錄音室，徹底釋放硬咆哮的草根生命力。</div></li>
+        <li><span class="t-no">046</span><div class="t-meta"><span class="t-song">Stolen Moments</span><span class="t-artist">Oliver Nelson<span class="t-year">1961</span></span></div><div class="t-why">精準無比的六重奏管樂編曲與小調藍調張力，成為爵士作曲與編曲課堂必教的標準範本。</div></li>
+        <li><span class="t-no">047</span><div class="t-meta"><span class="t-song">Watermelon Man</span><span class="t-artist">Herbie Hancock<span class="t-year">1962</span></span></div><div class="t-why">22 歲出道作即結合放克律動與芝加哥街頭賣瓜小販意象，證明現代爵士也能讓全場起舞。</div></li>
+        <li><span class="t-no">048</span><div class="t-meta"><span class="t-song">The Sidewinder</span><span class="t-artist">Lee Morgan<span class="t-year">1963</span></span></div><div class="t-why">24 小節搖擺放克節奏意外引爆流行榜，這首 10 分鐘單曲甚至直接拯救了差點破產的 Blue Note。</div></li>
+        <li><span class="t-no">049</span><div class="t-meta"><span class="t-song">Song for My Father</span><span class="t-artist">Horace Silver<span class="t-year">1964</span></span></div><div class="t-why">融合維德角血統與硬咆哮節奏，洗腦的前奏低音線後來被 Steely Dan 等搖滾樂團致敬無數次。</div></li>
+        <li><span class="t-no">050</span><div class="t-meta"><span class="t-song">Mercy, Mercy, Mercy</span><span class="t-artist">Cannonball Adderley<span class="t-year">1966</span></span></div><div class="t-why">Joe Zawinul 以 Wurlitzer 電鋼琴彈出濃郁福音靈魂，展現 Soul Jazz 最具親和力的現場魅力。</div></li>
+      </ol>
+    </div>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 06 · 1959–1966</span>
+          <h3>調式與後咆哮巔峰</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>1959 年被譽為「改變爵士樂的一年」。當和弦密密麻麻走到極限，Miles Davis 用調式音階打開了無限空間，John Coltrane 則同時把和聲推向極致——這是爵士史上公認的聖殿篇章。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">051</span><div class="t-meta"><span class="t-song">So What</span><span class="t-artist">Miles Davis<span class="t-year">1959</span></span></div><div class="t-why">《Kind of Blue》開場曲，僅用兩個調式音階就解開和弦束縛，是史上最暢銷爵士專輯核心。</div></li>
+        <li><span class="t-no">052</span><div class="t-meta"><span class="t-song">All Blues</span><span class="t-artist">Miles Davis<span class="t-year">1959</span></span></div><div class="t-why">6/8 拍的優雅藍調變體，證明極簡架構下最能突顯五位巨匠截然不同的即興性格。</div></li>
+        <li><span class="t-no">053</span><div class="t-meta"><span class="t-song">Blue in Green</span><span class="t-artist">Miles Davis<span class="t-year">1959</span></span></div><div class="t-why">僅十小節循環的憂鬱抒情詩，Bill Evans 與 Miles Davis 共同雕琢出爵士史上最靜謐的夜色。</div></li>
+        <li><span class="t-no">054</span><div class="t-meta"><span class="t-song">Flamenco Sketches</span><span class="t-artist">Miles Davis<span class="t-year">1959</span></span></div><div class="t-why">沒有固定旋律、只給五組音階即興發揮的純粹實驗，讓錄音室變成一次就過關的即時創作現場。</div></li>
+        <li><span class="t-no">055</span><div class="t-meta"><span class="t-song">Giant Steps</span><span class="t-artist">John Coltrane<span class="t-year">1959</span></span></div><div class="t-why">令無數爵士樂手聞風喪膽的「Coltrane 和弦進行（Coltrane changes）」，在極速中以大三度跳轉，把傳統和聲推向數學極限。</div></li>
+        <li><span class="t-no">056</span><div class="t-meta"><span class="t-song">Naima</span><span class="t-artist">John Coltrane<span class="t-year">1959</span></span></div><div class="t-why">獻給第一任妻子的極致溫柔抒情曲，證明狂飆技術的Coltrane 同樣擁有最純粹的旋律靈魂。</div></li>
+        <li><span class="t-no">057</span><div class="t-meta"><span class="t-song">My Favorite Things</span><span class="t-artist">John Coltrane<span class="t-year">1960</span></span></div><div class="t-why">把《真善美》甜美插曲改造成 13 分鐘高音薩克斯風催眠冥想，徹底顛覆爵士翻唱的想像邊界。</div></li>
+        <li><span class="t-no">058</span><div class="t-meta"><span class="t-song">Cantaloupe Island</span><span class="t-artist">Herbie Hancock<span class="t-year">1964</span></span></div><div class="t-why">極簡調式和弦加上催眠切分節奏，成為 1990 年代嘻哈與 Acid Jazz 採樣最多次的爵士名曲之一。</div></li>
+        <li><span class="t-no">059</span><div class="t-meta"><span class="t-song">Maiden Voyage</span><span class="t-artist">Herbie Hancock<span class="t-year">1965</span></span></div><div class="t-why">運用大量懸留和弦（Suspended Chords）營造無重力海洋漂浮感，後咆哮最具畫面感的作曲傑作。</div></li>
+        <li><span class="t-no">060</span><div class="t-meta"><span class="t-song">Footprints</span><span class="t-artist">Wayne Shorter<span class="t-year">1966</span></span></div><div class="t-why">6/4 與 4/4 節奏交錯的神秘小調藍調，奠定 Miles Davis 第二五重奏時期最深邃的作曲語言。</div></li>
+      </ol>
+    </div>
+  </section>
+
+  
+  <section class="sec">
+    <figure>
+      <div class="fig-title">從類比盤帶剪接到電子合成器，錄音室本身成了 1960 年代末爵士樂的新樂器</div>
+      <img src="img/top100-studio.jpg" loading="lazy" alt="1960 年代爵士錄音室中的類比盤帶機、暖黃色 VU 音量表與復古絲帶麥克風">
+      <figcaption>（示意圖，AI 生成）進入自由爵士、靈性爵士與電氣融合時代後，錄音室不再只是忠實紀錄現場的容器，而是能剪接時間、堆疊音場與實驗聲響的創作畫布。</figcaption>
+    </figure>
+  </section>
+
+  
+  <section class="sec">
+    
+    <div class="chapter" style="margin-top:0; border-top:none; padding-top:0;">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 07 · 1959–1975</span>
+          <h3>自由、前衛與靈性爵士</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>1960 年代美國民權運動風起雲湧，爵士樂也迎來最激進的解放：有人拆掉小節線與調性，有人把音樂化作向宇宙與神性的祈禱。這 10 首最考驗耳朵，卻藏著最震撼人心的生命故事。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">061</span><div class="t-meta"><span class="t-song">Lonely Woman</span><span class="t-artist">Ornette Coleman<span class="t-year">1959</span></span></div><div class="t-why">自由爵士的誕生宣言，捨棄固定和弦與小節線，以雙重速度與哀鳴旋律震撼整個紐約樂壇。</div></li>
+        <li><span class="t-no">062</span><div class="t-meta"><span class="t-song">Hat and Beard</span><span class="t-artist">Eric Dolphy<span class="t-year">1964</span></span></div><div class="t-why">《Out to Lunch!》的幾何稜角聲響，低音單簧管與鐵琴交織出極具現代雕塑感的前衛語彙。</div></li>
+        <li><span class="t-no">063</span><div class="t-meta"><span class="t-song">A Love Supreme, Pt. 1: Acknowledgement</span><span class="t-artist">John Coltrane<span class="t-year">1964</span></span></div><div class="t-why">Coltrane 戒毒重生後獻給神性的四樂章組曲序幕，將爵士從世俗藝術昇華為莊嚴的精神儀式。</div></li>
+        <li><span class="t-no">064</span><div class="t-meta"><span class="t-song">Ghosts</span><span class="t-artist">Albert Ayler<span class="t-year">1964</span></span></div><div class="t-why">如童謠進行曲般質樸卻又狂野撕裂的薩克斯風吶喊，開啟極端自由即興的能量美學。</div></li>
+        <li><span class="t-no">065</span><div class="t-meta"><span class="t-song">The Creator Has a Master Plan</span><span class="t-artist">Pharoah Sanders<span class="t-year">1969</span></span></div><div class="t-why">32 分鐘的靈性爵士史詩，融合約德爾唱法與狂喜薩克斯風音牆，成為宇宙爵士不朽聖歌。</div></li>
+        <li><span class="t-no">066</span><div class="t-meta"><span class="t-song">Journey in Satchidananda</span><span class="t-artist">Alice Coltrane<span class="t-year">1970</span></span></div><div class="t-why">引入豎琴、烏德琴與印度坦布拉琴，開創冥想式東方靈性爵士的嶄新維度。</div></li>
+        <li><span class="t-no">067</span><div class="t-meta"><span class="t-song">Space Is the Place</span><span class="t-artist">Sun Ra<span class="t-year">1973</span></span></div><div class="t-why">非洲未來主義（Afrofuturism）的先驅宣言，結合大樂團、合成器與太空哲學，影響跨世代次文化。</div></li>
+        <li><span class="t-no">068</span><div class="t-meta"><span class="t-song">Enter Evening</span><span class="t-artist">Cecil Taylor<span class="t-year">1966</span></span></div><div class="t-why">將鋼琴視為「擁有 88 個調音鼓的打擊樂器」，徹底重構無調性即興的能量密度。</div></li>
+        <li><span class="t-no">069</span><div class="t-meta"><span class="t-song">The Köln Concert, Part I</span><span class="t-artist">Keith Jarrett<span class="t-year">1975</span></span></div><div class="t-why">面對一台高音失準、踏板故障的練習琴卻即興出史上最暢銷鋼琴獨奏專輯，是絕境生花的傳奇。</div></li>
+        <li><span class="t-no">070</span><div class="t-meta"><span class="t-song">Brown Rice</span><span class="t-artist">Don Cherry<span class="t-year">1975</span></span></div><div class="t-why">橫跨印度、非洲與電氣迷幻的世界音樂先驅，證明前衛爵士也能充滿催眠般的律動魅力。</div></li>
+      </ol>
+    </div>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 08 · 1947–1997</span>
+          <h3>巴薩諾瓦與拉丁爵士</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>爵士從誕生起就流著拉丁血液。從 1940 年代的非洲古巴打擊樂，到 1960 年代席捲全球的巴西巴薩諾瓦，這 10 首替爵士注入了海風、陽光與極具感染力的複合節奏。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">071</span><div class="t-meta"><span class="t-song">Manteca</span><span class="t-artist">Dizzy Gillespie<span class="t-year">1947</span></span></div><div class="t-why">與古巴康加鼓手 Chano Pozo 合作的非洲古巴爵士起點，徹底改變了現代爵士節奏組的編制。</div></li>
+        <li><span class="t-no">072</span><div class="t-meta"><span class="t-song">Desafinado</span><span class="t-artist">Stan Getz &amp; Charlie Byrd<span class="t-year">1962</span></span></div><div class="t-why">將巴西巴薩諾瓦正式引爆美國主流市場的開山單曲，展現酷派薩克斯風與森巴的柔美結合。</div></li>
+        <li><span class="t-no">073</span><div class="t-meta"><span class="t-song">The Girl from Ipanema</span><span class="t-artist">Stan Getz &amp; João Gilberto<span class="t-year">1964</span></span></div><div class="t-why">全球傳唱度最高的爵士跨界神曲之一，素人女聲 Astrud Gilberto 臨時進錄音室一唱成名。</div></li>
+        <li><span class="t-no">074</span><div class="t-meta"><span class="t-song">Wave</span><span class="t-artist">Antônio Carlos Jobim<span class="t-year">1967</span></span></div><div class="t-why">巴西巴薩諾瓦之父最優雅的器樂經典，將德布西印象派和聲與里約海岸微風融為一體。</div></li>
+        <li><span class="t-no">075</span><div class="t-meta"><span class="t-song">Soul Sauce (Guachi Guaro)</span><span class="t-artist">Cal Tjader<span class="t-year">1964</span></span></div><div class="t-why">鐵琴與拉丁打擊樂交織的酷炫搖擺，讓拉丁爵士在美國西岸俱樂部與舞池大放異彩。</div></li>
+        <li><span class="t-no">076</span><div class="t-meta"><span class="t-song">Oye Como Va</span><span class="t-artist">Tito Puente<span class="t-year">1963</span></span></div><div class="t-why">曼波之王的 Cha-cha-chá 經典，後來經 Santana 翻唱紅遍搖滾圈，見證拉丁爵士的跨界基因。</div></li>
+        <li><span class="t-no">077</span><div class="t-meta"><span class="t-song">Afro Blue</span><span class="t-artist">Mongo Santamaría<span class="t-year">1959</span></span></div><div class="t-why">3/4 與 6/8 複合節奏的非洲古巴名曲，後來被 John Coltrane 改編成爵士樂手必考的調式標準曲。</div></li>
+        <li><span class="t-no">078</span><div class="t-meta"><span class="t-song">Spain</span><span class="t-artist">Chick Corea &amp; Return to Forever<span class="t-year">1972</span></span></div><div class="t-why">以羅德里哥《阿蘭胡埃斯協奏曲》為引子、接續高難度佛朗明哥森巴齊奏，融合爵士技術標竿。</div></li>
+        <li><span class="t-no">079</span><div class="t-meta"><span class="t-song">Europa (Earth's Cry Heaven's Smile)</span><span class="t-artist">Gato Barbieri<span class="t-year">1976</span></span></div><div class="t-why">阿根廷薩克斯風手極具煽動力的炙熱詮釋，展現南美爵士奔放浪漫的戲劇張力。</div></li>
+        <li><span class="t-no">080</span><div class="t-meta"><span class="t-song">Chan Chan</span><span class="t-artist">Buena Vista Social Club<span class="t-year">1997</span></span></div><div class="t-why">讓古巴傳統 Son 與拉丁爵士在世紀末重回全球焦點，證明老樂手四個和弦就能征服世界。</div></li>
+      </ol>
+    </div>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 09 · 1966–1982</span>
+          <h3>融合爵士與電氣放克</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>當搖滾與放克在 1960 年代末主宰年輕世代，Miles Davis 選擇把爵士插上電源。<a href="https://www.wrti.org/wrti-picks-from-npr-music/2019-08-21/looking-back-on-bitches-brew-the-year-miles-davis-plugged-jazz-in" target="_blank" rel="noopener noreferrer">NPR 專題回顧指出</a>，《Bitches Brew》旗下的樂手隨後各自開枝散葉，造就了 1970 年代最具商業與技術爆發力的融合時代。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">081</span><div class="t-meta"><span class="t-song">In a Silent Way</span><span class="t-artist">Miles Davis<span class="t-year">1969</span></span></div><div class="t-why">由製作人 Teo Macero 透過盤帶剪接與電鋼琴營造迷幻氛圍，為融合爵士拉開靜謐序幕。</div></li>
+        <li><span class="t-no">082</span><div class="t-meta"><span class="t-song">Bitches Brew</span><span class="t-artist">Miles Davis<span class="t-year">1970</span></span></div><div class="t-why">爵士插電革命的核彈級宣言，融匯 Jimi Hendrix 的迷幻搖滾與雙鼓手律動，奪得金唱片認證。</div></li>
+        <li><span class="t-no">083</span><div class="t-meta"><span class="t-song">Red Clay</span><span class="t-artist">Freddie Hubbard<span class="t-year">1970</span></span></div><div class="t-why">硬咆哮的凌厲小號與電氣放克節奏的黃金交會，連 A Tribe Called Quest 等嘻哈經典都搶著採樣。</div></li>
+        <li><span class="t-no">084</span><div class="t-meta"><span class="t-song">Meeting of the Spirits</span><span class="t-artist">Mahavishnu Orchestra<span class="t-year">1971</span></span></div><div class="t-why">吉他鬼才 John McLaughlin 將印度節奏、重搖滾破音與爵士即興推向令人屏息的速度極限。</div></li>
+        <li><span class="t-no">085</span><div class="t-meta"><span class="t-song">Chameleon</span><span class="t-artist">Herbie Hancock<span class="t-year">1973</span></span></div><div class="t-why">用合成器彈出史上最洗腦的放克貝斯線，讓《Head Hunters》成為首張白金銷量爵士專輯。</div></li>
+        <li><span class="t-no">086</span><div class="t-meta"><span class="t-song">Birdland</span><span class="t-artist">Weather Report<span class="t-year">1977</span></span></div><div class="t-why">Joe Zawinul 致敬紐約傳奇爵士俱樂部，Jaco Pastorius 的無琴格電貝斯改寫所有貝斯手演奏史。</div></li>
+        <li><span class="t-no">087</span><div class="t-meta"><span class="t-song">Donna Lee</span><span class="t-artist">Jaco Pastorius<span class="t-year">1976</span></span></div><div class="t-why">僅靠一把無琴格電貝斯與康加鼓重演 Charlie Parker 咆哮神曲，宣告電貝斯正式成為獨奏主角。</div></li>
+        <li><span class="t-no">088</span><div class="t-meta"><span class="t-song">Just the Two of Us</span><span class="t-artist">Grover Washington Jr. feat. Bill Withers<span class="t-year">1980</span></span></div><div class="t-why">融合爵士、R&amp;B 與 Smooth Jazz 的跨界神作，流暢和弦進行至今仍是流行與 Lo-Fi 音樂最愛。</div></li>
+        <li><span class="t-no">089</span><div class="t-meta"><span class="t-song">Are You Going with Me?</span><span class="t-artist">Pat Metheny Group<span class="t-year">1982</span></span></div><div class="t-why">以吉他合成器與巴西律動描繪廣袤電影感風景，開創極具敘事性的當代融合美學。</div></li>
+        <li><span class="t-no">090</span><div class="t-meta"><span class="t-song">Bumpin' on Sunset</span><span class="t-artist">Wes Montgomery<span class="t-year">1966</span></span></div><div class="t-why">僅用大拇指撥弦與八度音奏法的吉他大師，為後續 Smooth Jazz 與流行爵士吉他鋪下溫暖基調。</div></li>
+      </ol>
+    </div>
+
+    
+    <div class="chapter">
+      <div class="chapter-head">
+        <div class="chapter-title-box">
+          <span class="chapter-era">CHAPTER 10 · 1976–2023</span>
+          <h3>當代爵士、嘻哈與亞洲崛起</h3>
+        </div>
+        <div class="chapter-intro-box">
+          <p>如果一份爵士百大停在 1970 年代，那它會讓觀眾誤以為爵士已經死了。這最後 10 首收錄了日本爵士、Lo-Fi 嘻哈基因、串流時代的當代靈性復興與倫敦新爵士，證明爵士正在用新世代的語言繼續進化。</p>
+        </div>
+      </div>
+      <ol class="track-list">
+        <li><span class="t-no">091</span><div class="t-meta"><span class="t-song">Early Summer</span><span class="t-artist">Ryo Fukui（福居良）<span class="t-year">1976</span></span></div><div class="t-why">自學成才的北海道鋼琴家，四十年後靠 YouTube 演算法在全球爆紅，成為數位時代日系爵士傳奇。</div></li>
+        <li><span class="t-no">092</span><div class="t-meta"><span class="t-song">Asayake</span><span class="t-artist">Casiopea<span class="t-year">1979</span></span></div><div class="t-why">日本融合爵士巔峰名曲，極度精準爽朗的都市節奏甚至深深影響了日本經典電玩配樂的基因。</div></li>
+        <li><span class="t-no">093</span><div class="t-meta"><span class="t-song">Aruarian Dance</span><span class="t-artist">Nujabes feat. Uyama Hiroto<span class="t-year">2004</span></span></div><div class="t-why">將爵士吉他與薩克斯風採樣融入嘻哈鼓點，奠定 Jazz Hip-Hop 與全球 Lo-Fi Beats 文化基石。</div></li>
+        <li><span class="t-no">094</span><div class="t-meta"><span class="t-song">Don't Know Why</span><span class="t-artist">Norah Jones<span class="t-year">2002</span></span></div><div class="t-why">Blue Note 廠牌千禧年最成功的跨界奇蹟，橫掃葛萊美，將爵士氣質帶進新世代流行聽眾耳中。</div></li>
+        <li><span class="t-no">095</span><div class="t-meta"><span class="t-song">Strasbourg / St. Denis</span><span class="t-artist">Roy Hargrove<span class="t-year">2008</span></span></div><div class="t-why">21 世紀最受年輕樂手推崇的現代標準曲，流暢融合硬咆哮、Neo-Soul 與街頭嘻哈律動。</div></li>
+        <li><span class="t-no">096</span><div class="t-meta"><span class="t-song">Afro Blue</span><span class="t-artist">Robert Glasper Experiment<span class="t-year">2012</span></span></div><div class="t-why">《Black Radio》勇奪葛萊美最佳 R&amp;B 專輯，把 1959 年爵士經典徹底轉譯成當代黑人音樂語彙。</div></li>
+        <li><span class="t-no">097</span><div class="t-meta"><span class="t-song">Lingus</span><span class="t-artist">Snarky Puppy<span class="t-year">2014</span></span></div><div class="t-why">Cory Henry 驚人的合成器獨奏在 YouTube 破數千萬點閱，證明現場群奏融合爵士在網路時代的爆發力。</div></li>
+        <li><span class="t-no">098</span><div class="t-meta"><span class="t-song">Change of the Guard</span><span class="t-artist">Kamasi Washington<span class="t-year">2015</span></span></div><div class="t-why">參與 Kendrick Lamar 神專後推出三小時史詩《The Epic》，引爆 21 世紀靈性爵士文藝復興。</div></li>
+        <li><span class="t-no">099</span><div class="t-meta"><span class="t-song">Move</span><span class="t-artist">Hiromi<span class="t-year">2012</span></span></div><div class="t-why">以驚人爆發力與古典、前衛搖滾、爵士三重底蘊征服世界舞台，代表當代亞洲爵士鋼琴的最高能量。</div></li>
+        <li><span class="t-no">100</span><div class="t-meta"><span class="t-song">Black Classical Music</span><span class="t-artist">Yussef Dayes<span class="t-year">2023</span></span></div><div class="t-why">倫敦新爵士浪潮（UK Jazz）的代表宣言，結合 Afro-beat 與碎拍鼓組，證明爵士在下個百年依然生猛。</div></li>
+      </ol>
+    </div>
+  </section>
+
+  
+  <section class="sec-tight">
+    <h2>參考來源與權威書單</h2>
+    <ol class="sources-list">
+      <li><a href="https://www.jazz24.org/the-jazz-100" target="_blank" rel="noopener noreferrer">Jazz24 — The 100 Best Jazz Songs Of All Time</a>（數千名爵士電台聽眾票選之百大爵士名曲榜單）</li>
+      <li><a href="https://books.google.com/books/about/The_Jazz_Standards.html?id=oPuMQx9GZVcC" target="_blank" rel="noopener noreferrer">Ted Gioia — The Jazz Standards: A Guide to the Repertoire (Oxford University Press)</a>（爵士史學家收錄逾 250 首核心標準曲之權威指南）</li>
+      <li><a href="https://npr.brightspotcdn.com/legacy/sites/kuer/files/BuildingAJazzLibrary.pdf" target="_blank" rel="noopener noreferrer">NPR / KUER — Building a Jazz Library</a>（美國公共廣播電台基礎爵士唱片庫推薦清單）</li>
+      <li><a href="https://www.wrti.org/wrti-picks-from-npr-music/2019-08-21/looking-back-on-bitches-brew-the-year-miles-davis-plugged-jazz-in" target="_blank" rel="noopener noreferrer">NPR Music / WRTI — Looking Back On 'Bitches Brew': The Year Miles Davis Plugged Jazz In</a>（1969–70 年融合爵士轉折深度專題）</li>
+      <li><a href="https://lincolnjazzcafe.co.uk/essential-jazz-albums-15-landmark-recordings-that-shaped-the-genre/" target="_blank" rel="noopener noreferrer">Lincoln Jazz Cafe — Essential Jazz Albums: 15 Landmark Recordings That Shaped the Genre</a>（紐奧良至咆哮樂早期里程碑錄音整理）</li>
+      <li><a href="https://www.jazzhalo.com/one-record-one-moment-albums-that-turned-jazz-outsiders-into-icons/" target="_blank" rel="noopener noreferrer">Jazz Halo — One Record, One Moment: The Albums That Turned Jazz Outsiders Into Icons</a>（Robert Glasper 與 Kamasi Washington 當代爵士破圈分析）</li>
+    </ol>
+  </section>
+
+  <div class="endnote">
+    <p>IG 上每天一首、五首一組慢慢放：<a href="https://www.instagram.com/jazz101tw/" target="_blank" rel="noopener noreferrer">@jazz101tw</a></p>
+    <p><a href="index.html">回爵士101 首頁</a></p>
+  </div>
+</main>
+</body>
+</html>

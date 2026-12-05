@@ -446,7 +446,7 @@ HEAD = """<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><me
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}style.css"></head><body>"""
 
-NAV = [('index.html#stories', '故事', 'stories'), ('shorts.html', '一分鐘故事', 'shorts'), ('start.html', '入門路線', 'start'), ('listen.html', '聽懂爵士', 'listen'), ('people.html', '樂手', 'people'),
+NAV = [('index.html#stories', '故事', 'stories'), ('shorts.html', '一分鐘故事', 'shorts'), ('start.html', '入門路線', 'start'), ('top100.html', '百大歌單', 'top100'), ('listen.html', '聽懂爵士', 'listen'), ('people.html', '樂手', 'people'),
        ('words.html', '小辭典', 'words'), ('timeline.html', '線上展', 'timeline'), ('shop.html', '選品', 'shop'), ('index.html#letter', '電子報', 'letter')]
 def nav(p, cur=''):
     links = ''.join(f'<a href="{p}{h}"{" class=cur aria-current=page" if k == cur else ""}>{t}</a>' for h, t, k in NAV)
@@ -1016,5 +1016,7 @@ index = HEAD.format(title='爵士101｜一分鐘講不完的爵士故事', desc=
     letter() + '<script src="player.js"></script>' + AUD('') + \
     '<script>(function(){var W=' + wjs + ',i=Math.floor(Math.random()*W.length);function s(){var w=W[i%W.length];document.getElementById("tw").innerHTML=w[1]+"<small>"+w[2]+"</small>";document.getElementById("tx").textContent=w[3];document.getElementById("today").onclick=null}s();document.getElementById("tn").onclick=function(){i++;s()}})()</script>' + foot()
 W('', 'index.html', index)
+# 爵士百大歌單：獨立版面（Gemini 版型移植），原始檔 src/top100.html
+shutil.copy(os.path.join(HERE, 'top100.html'), os.path.join(OUT, 'top100.html'))
 total = sum(s['chars'] for s in S)
 print('ok', len(S), 'stories,', total, '字;', len(PEOPLE), 'people;', len(WORDS), 'words;', len(TIMELINE), 'events;', 'out=', OUT)
