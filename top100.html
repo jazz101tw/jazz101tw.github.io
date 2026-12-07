@@ -269,6 +269,29 @@ td.num {
   white-space: nowrap;
 }
 
+
+/* 年代長條可點 */
+.dec-bar{cursor:pointer;outline:none}
+.dec-bar .hit{fill:transparent}
+.dec-bar:focus-visible .hit{stroke:#F2C464;stroke-width:2;stroke-dasharray:4 3}
+svg.has-pick .dec-bar:not(.on) rect:not(.hit){opacity:.35}
+.dec-bar.on rect:not(.hit){filter:brightness(1.15)}
+.dec-panel{margin-top:18px;border-top:1px solid var(--hair);padding-top:14px}
+.dec-hint{color:var(--mute);font-size:.95rem;margin:0}
+.dec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.dec-head b{font-family:'Noto Serif TC',serif;font-size:1.25rem;color:var(--ink)}
+.dec-head span{color:var(--mute);font-size:.9rem}
+.dec-yrs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.dec-yrs button{font:inherit;font-size:.85rem;padding:4px 10px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--mute);cursor:pointer}
+.dec-yrs button.on{background:#E5A93B;border-color:#E5A93B;color:#0E1117}
+.dec-list{list-style:none;margin:0;padding:0}
+.dec-list li{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair)}
+.dec-list .n{font-family:'JetBrains Mono',monospace;color:var(--mute);font-size:.85rem}
+.dec-list a{color:var(--ink);text-decoration:none}
+.dec-list a:hover{text-decoration:underline}
+.dec-list small{display:block;color:var(--mute);font-size:.85rem}
+.dec-list .y{font-family:'JetBrains Mono',monospace;color:#F2C464;font-size:.85rem}
+.dec-list .go{background:none;border:0;color:#8CC8EB;font-size:.8rem;cursor:pointer;padding:0;margin-top:2px}
 /* Figures & Charts */
 figure {
   margin: 0;
@@ -645,6 +668,7 @@ a.t-song::after{content:" ↗";font-weight:400;font-size:.8em;color:var(--mute)}
         <text x="438" y="83" fill="#A8A399" font-family="Noto Sans TC, sans-serif" font-size="13">硬咆哮、酷派、調式與自由爵士同步爆發</text>
       </svg>
       <figcaption>統計基準：本歌單 100 首爵士代表作首次經典錄音或發行年份（5 + 6 + 9 + 26 + 29 + 14 + 3 + 8 = 100）。</figcaption>
+      <div id="decPanel" class="dec-panel" aria-live="polite"><p class="dec-hint">點任一根長條，看那個年代入選的歌</p></div>
     </figure>
   </section>
 
@@ -947,5 +971,56 @@ a.t-song::after{content:" ↗";font-weight:400;font-size:.8em;color:var(--mute)}
     <p><a href="index.html">回爵士101 首頁</a></p>
   </div>
 </main>
+<script>
+(function(){
+  var DEC=['1920s','1930s','1940s','1950s','1960s','1970s','80–90s','2000s+'];
+  function dec(y){return y<1930?0:y<1940?1:y<1950?2:y<1960?3:y<1970?4:y<1980?5:y<2000?6:7}
+  var songs=[].map.call(document.querySelectorAll('li'),function(li){
+    var a=li.querySelector('a.t-song'),yr=li.querySelector('.t-year'),no=li.querySelector('.t-no');
+    if(!a||!yr||!no)return null;
+    li.id=li.id||('song-'+no.textContent.trim());
+    var art=li.querySelector('.t-artist').cloneNode(true);art.querySelector('.t-year').remove();
+    return {no:no.textContent.trim(),title:a.textContent,href:a.href,artist:art.textContent.trim(),y:+yr.textContent,li:li};
+  }).filter(Boolean);
+  var rects=[].filter.call(document.querySelectorAll('figure svg rect'),function(r){return r.getAttribute('width')==='44'});
+  if(rects.length!==8)return;
+  var svg=rects[0].ownerSVGElement;svg.classList.add('dec-chart');
+  var panel=document.getElementById('decPanel'),groups=[];
+  rects.forEach(function(r,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','dec-bar');g.setAttribute('tabindex','0');g.setAttribute('role','button');
+    g.setAttribute('aria-label',DEC[i]+' 入選曲目');
+    var x=+r.getAttribute('x');
+    var sib=[r,r.nextElementSibling,r.nextElementSibling&&r.nextElementSibling.nextElementSibling];
+    r.parentNode.insertBefore(g,r);
+    sib.forEach(function(e){if(e)g.appendChild(e)});
+    var hit=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    hit.setAttribute('class','hit');hit.setAttribute('x',x-15);hit.setAttribute('y',60);hit.setAttribute('width',74);hit.setAttribute('height',305);
+    g.insertBefore(hit,g.firstChild);
+    g.addEventListener('click',function(){pick(i)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
+    groups.push(g);
+  });
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function render(i,yr){
+    var list=songs.filter(function(s){return dec(s.y)===i}).sort(function(a,b){return a.y-b.y||a.no-b.no});
+    var years={};list.forEach(function(s){years[s.y]=(years[s.y]||0)+1});
+    var shown=yr?list.filter(function(s){return s.y===yr}):list;
+    var h='<p class="dec-head"><b>'+DEC[i]+'・'+list.length+' 首</b><span>點歌名在 Spotify 聽</span></p>';
+    h+='<div class="dec-yrs"><button data-y="" class="'+(yr?'':'on')+'">全部</button>';
+    Object.keys(years).sort().forEach(function(y){h+='<button data-y="'+y+'" class="'+(+y===yr?'on':'')+'">'+y+'（'+years[y]+'）</button>'});
+    h+='</div><ul class="dec-list">';
+    shown.forEach(function(s){h+='<li><span class="n">'+s.no+'</span><div><a href="'+s.href+'" target="_blank" rel="noopener">'+esc(s.title)+'</a><small>'+esc(s.artist)+'</small><button class="go" data-id="'+s.li.id+'">看選曲理由 ↓</button></div><span class="y">'+s.y+'</span></li>'});
+    panel.innerHTML=h+'</ul>';
+    panel.querySelectorAll('.dec-yrs button').forEach(function(b){b.onclick=function(){render(i,b.dataset.y?+b.dataset.y:0)}});
+    panel.querySelectorAll('.go').forEach(function(b){b.onclick=function(){var t=document.getElementById(b.dataset.id);t.scrollIntoView({behavior:'smooth',block:'center'});t.animate&&t.animate([{background:'rgba(229,169,59,.25)'},{background:'transparent'}],{duration:1800})}});
+  }
+  function pick(i){
+    svg.classList.add('has-pick');
+    groups.forEach(function(g,k){g.classList.toggle('on',k===i);g.setAttribute('aria-pressed',k===i)});
+    render(i,0);
+  }
+})();
+</script>
 </body>
 </html>
