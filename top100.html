@@ -270,6 +270,43 @@ td.num {
 }
 
 
+
+/* 唱片架 */
+.shelf-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:14px 0 6px;scrollbar-width:none}
+.shelf-tabs::-webkit-scrollbar{display:none}
+.shelf-tabs button{flex:0 0 auto;font:inherit;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.shelf-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#0E1117;font-weight:700}
+.shelf-tabs button:focus-visible,.sleeve:focus-visible,.np-x:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.shelf-wall{background:linear-gradient(#141821,#0B0E13);border:1px solid var(--hair);border-radius:18px;padding:18px 14px 8px}
+.shelf-row{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 4px 22px;margin-bottom:16px}
+.shelf-row::after{content:"";position:absolute;left:-6px;right:-6px;bottom:6px;height:12px;border-radius:4px;background:linear-gradient(#5b4226,#2e2114);box-shadow:0 6px 18px rgba(229,169,59,.28),0 -1px 0 rgba(255,220,160,.35) inset}
+.shelf-row::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:18px;background:radial-gradient(ellipse at center,rgba(229,169,59,.35),transparent 70%);filter:blur(6px)}
+.sleeve{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;background:none;text-align:left;font:inherit;z-index:1}
+.sleeve .disc{position:absolute;top:6%;left:6%;width:88%;height:88%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);transition:transform .35s ease}
+.sleeve .disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--c)}
+.sleeve .cover{position:absolute;inset:0;border-radius:4px;background:var(--c);box-shadow:0 8px 16px rgba(0,0,0,.45);padding:8% 9%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s ease}
+.sleeve .cover::before{content:"";position:absolute;right:-30%;top:-30%;width:90%;height:90%;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.sleeve .no{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.1rem,5.5vw,2rem);line-height:1;color:rgba(255,255,255,.92)}
+.sleeve .tt{font-family:'Noto Sans TC',sans-serif;font-weight:700;font-size:clamp(.62rem,2.6vw,.9rem);line-height:1.25;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sleeve .ar{font-size:clamp(.55rem,2.1vw,.74rem);color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sleeve .yr{position:absolute;right:7%;top:7%;font-family:'JetBrains Mono',monospace;font-size:clamp(.55rem,2vw,.72rem);color:rgba(255,255,255,.8)}
+.sleeve.on .cover{transform:translateX(-12%)}
+.sleeve.on .disc{transform:translateX(30%);animation:spin 2.4s linear infinite}
+@media (hover:hover){.sleeve:hover .cover{transform:translateX(-12%)}.sleeve:hover .disc{transform:translateX(30%)}}
+@keyframes spin{from{transform:translateX(30%) rotate(0)}to{transform:translateX(30%) rotate(360deg)}}
+.sleeve .cover{filter:brightness(var(--b,1))}
+.np{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(14,17,23,.97);border-top:1px solid var(--hair);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:44px 1fr 36px;grid-template-areas:"d m x" "f f f";gap:8px 10px;align-items:center;backdrop-filter:blur(8px)}
+.np[hidden]{display:none}
+.np-disc{grid-area:d;width:44px;height:44px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#222 2px 4px);position:relative;animation:spin0 2.4s linear infinite}
+.np-disc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--c,#E5A93B)}
+@keyframes spin0{to{transform:rotate(360deg)}}
+.np-meta{grid-area:m;min-width:0}
+.np-t{display:block;color:var(--ink);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-a{color:var(--mute);font-size:.8rem}
+.np-why{margin-left:8px;font-size:.8rem;color:var(--accent-2-text)}
+.np-x{grid-area:x;width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);background:transparent;color:var(--ink2);cursor:pointer}
+.np-f{grid-area:f;width:100%;height:80px;border:0;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.sleeve .cover,.sleeve .disc{transition:none}.sleeve.on .disc,.np-disc{animation:none}}
 /* 年代長條可點 */
 .dec-bar{cursor:pointer;outline:none}
 .dec-bar .hit{fill:transparent}
@@ -539,9 +576,22 @@ a.t-song::after{content:" ↗";font-weight:400;font-size:.8em;color:var(--mute)}
       </div>
     </div>
     <p class="deck">
-      串流排行和樂評票選各有偏好：只看熱門榜，1959 年那幾張經典專輯就會佔掉半張名單。這份歌單把一百年切成 10 個時代，每章 10 首，從紐奧良舞池一路聽到倫敦、東京的新一代。每一首都附上為什麼值得聽。<a href="#spotify">直接在 Spotify 聽 ↓</a>
+      串流排行和樂評票選各有偏好：只看熱門榜，1959 年那幾張經典專輯就會佔掉半張名單。這份歌單把一百年切成 10 個時代，每章 10 首，從紐奧良舞池一路聽到倫敦、東京的新一代。每一首都附上為什麼值得聽。<a href="#spotify">直接在 Spotify 聽 ↓</a>　<a href="#shelf">逛唱片架 ↓</a>
     </p>
   </header>
+
+  <section class="sec shelf-sec" id="shelf">
+    <h2>唱片架：一章一面牆，點唱片就播</h2>
+    <p>選一個章節，10 首歌排上架；點任何一張唱片，下面會跳出播放器直接聽。唱片封套是我們依章節配色做的示意，不是原專輯封面。</p>
+    <div class="shelf-tabs" role="tablist" aria-label="選章節"></div>
+    <div class="shelf-wall" aria-live="polite"></div>
+  </section>
+  <div class="np" id="np" hidden>
+    <div class="np-disc" aria-hidden="true"></div>
+    <div class="np-meta"><b class="np-t"></b><small class="np-a"></small><a class="np-why" href="#">看選曲理由 ↓</a></div>
+    <button class="np-x" type="button" aria-label="關閉播放器">✕</button>
+    <iframe class="np-f" title="Spotify 播放器" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
 
   <section class="sec listen" id="spotify">
     <h2>在 Spotify 照順序聽完 100 首</h2>
@@ -1020,6 +1070,55 @@ a.t-song::after{content:" ↗";font-weight:400;font-size:.8em;color:var(--mute)}
     groups.forEach(function(g,k){g.classList.toggle('on',k===i);g.setAttribute('aria-pressed',k===i)});
     render(i,0);
   }
+})();
+</script>
+<script>
+(function(){
+  var CH=['紐奧良與搖擺','咆哮樂革命','人聲與標準曲','酷派與西岸','硬咆哮與靈魂','調式與後咆哮','自由與靈性','巴薩諾瓦與拉丁','融合與放克','當代與亞洲'];
+  var COL=['#B8862F','#2F6F9F','#A8432F','#6A5A9C','#3F7D58','#8C6A3C','#9A3550','#C0742C','#2C7C86','#5C6B2F'];
+  var songs=[].map.call(document.querySelectorAll('li'),function(li){
+    var a=li.querySelector('a.t-song'),yr=li.querySelector('.t-year'),no=li.querySelector('.t-no');
+    if(!a||!yr||!no)return null;
+    li.id=li.id||('song-'+no.textContent.trim());
+    var art=li.querySelector('.t-artist').cloneNode(true);var y=art.querySelector('.t-year');if(y)y.remove();
+    var m=a.href.match(/track\/([A-Za-z0-9]+)/);
+    return {no:no.textContent.trim(),title:a.textContent,id:m?m[1]:null,href:a.href,artist:art.textContent.trim(),y:yr.textContent.trim(),li:li};
+  }).filter(Boolean);
+  var tabs=document.querySelector('.shelf-tabs'),wall=document.querySelector('.shelf-wall');
+  if(!tabs||!wall||songs.length<100)return;
+  var np=document.getElementById('np'),f=np.querySelector('.np-f');
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  CH.forEach(function(n,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(i+1)+' '+n;
+    b.onclick=function(){show(i)};tabs.appendChild(b);
+  });
+  var cur=-1;
+  function show(i){
+    cur=i;[].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i)});
+    var list=songs.slice(i*10,i*10+10),h='';
+    for(var r=0;r<list.length;r+=3){
+      h+='<div class="shelf-row">';
+      list.slice(r,r+3).forEach(function(s){
+        h+='<button class="sleeve" type="button" data-no="'+s.no+'" style="--c:'+COL[i]+';--b:'+[1,.82,1.12,.92,1.05,.78,1.15,.88,1,.95][+s.no.slice(-1)]+'" aria-label="播放 '+esc(s.title)+'"><span class="disc"></span><span class="cover"><span class="no">'+s.no+'</span><span class="yr">'+s.y+'</span><span><span class="tt">'+esc(s.title)+'</span><span class="ar">'+esc(s.artist)+'</span></span></span></button>';
+      });
+      h+='</div>';
+    }
+    wall.innerHTML=h;
+    [].forEach.call(wall.querySelectorAll('.sleeve'),function(b){b.onclick=function(){play(b)}});
+    var on=np.dataset.no;if(on){var b=wall.querySelector('[data-no="'+on+'"]');if(b)b.classList.add('on')}
+  }
+  function play(b){
+    var s=songs.filter(function(x){return x.no===b.dataset.no})[0];if(!s)return;
+    [].forEach.call(wall.querySelectorAll('.sleeve'),function(x){x.classList.toggle('on',x===b)});
+    if(!s.id){window.open(s.href,'_blank','noopener');return}
+    np.hidden=false;np.dataset.no=s.no;np.style.setProperty('--c',COL[cur]);
+    np.querySelector('.np-t').textContent=s.no+'｜'+s.title;np.querySelector('.np-a').textContent=s.artist+' · '+s.y;
+    np.querySelector('.np-why').onclick=function(e){e.preventDefault();s.li.scrollIntoView({behavior:'smooth',block:'center'})};
+    f.src='https://open.spotify.com/embed/track/'+s.id+'?utm_source=generator&theme=0';
+    document.body.style.paddingBottom='150px';
+  }
+  np.querySelector('.np-x').onclick=function(){np.hidden=true;f.src='about:blank';delete np.dataset.no;document.body.style.paddingBottom='';[].forEach.call(wall.querySelectorAll('.sleeve'),function(x){x.classList.remove('on')})};
+  show(0);
 })();
 </script>
 </body>
