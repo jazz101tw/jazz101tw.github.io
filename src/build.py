@@ -25,7 +25,7 @@ BYSLUG = {s['slug']: s for s in S}
 PBY = {p[0]: p for p in PEOPLE}
 WBY = {w[0]: w for w in WORDS}
 
-SUB = sys.argv[1] if len(sys.argv) > 1 else ''
+SUB = sys.argv[1] if len(sys.argv) > 1 else 'https://jazz101tw.substack.com/subscribe'
 IG = 'https://www.instagram.com/jazz101tw/'
 SUB_HREF = SUB or IG
 SUB_TXT = '免費訂閱' if SUB else '先追蹤 IG，電子報開放時通知你'
