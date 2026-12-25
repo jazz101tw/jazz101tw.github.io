@@ -8,3 +8,6 @@ snd/s/*.mp3（單音，給會隨機出題的頁面）
   低音提琴：Otto Rubner double bass, D. Smolken / Karoryfer Samples, CC0
   鼓：Virtuosity Drums, Versilian Studios / Karoryfer Samples, CC0
   尼龍弦吉他：tonejs-instruments guitar-nylon（取自 Freesound 11573 quartertone「classicalguitar-multisampled」），CC BY 3.0（截短、轉 MP3）
+  電鋼琴：jRhodes3d（1977 Rhodes Mark I Stage 73），Jeffrey Learman，CC BY 4.0（截短、轉 MP3）https://github.com/sfzinstruments/jlearman.jRhodes3d
+  康加、響棒、牛鈴、沙鈴、吊鈸：VCSL, Versilian Studios, CC0 https://github.com/sgossner/VCSL （小鼓敲邊用響棒降音代替）
+  弓拉低音提琴：tonejs-instruments contrabass（VSO2），CC BY 3.0
