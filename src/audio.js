@@ -1,4 +1,4 @@
-/* 爵士101「聽懂爵士」聲音示範：全部用 WebAudio 現場合成，不載入任何音檔 */
+/* 爵士101「聽懂爵士」聲音示範：優先播 Logic 錄好的整段（snd/），載不到才用 WebAudio 現場合成 */
 (function(){
 var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master=null, wet=null, bus=null;
 var cur=null, timer=null, raf=null, loops=[];
@@ -95,19 +95,26 @@ function sched(p,t0){var spb=60/(p.bpm),sw=p.swing;
 function tick(){if(!cur)return;var now=ctx.currentTime;
   while(cur.next<now+.35){var p=D[cur.id].make(cur.o);p.bpm=p.bpm||D[cur.id].bpm;sched(p,cur.next);loops.push({t:cur.next,p:p});cur.next+=p.beats*60/p.bpm;if(loops.length>4)loops.shift()}}
 function draw(){if(!cur)return;var now=ctx.currentTime,L=null;for(var i=loops.length-1;i>=0;i--)if(loops[i].t<=now){L=loops[i];break}
+  if(cur.src&&now>=cur.t0)L={t:cur.t0+Math.floor((now-cur.t0)/cur.len)*cur.len,p:cur.p};
   if(L){var pos=(now-L.t)/(60/L.p.bpm),on=-1;L.p.cells.forEach(function(c){if(c.t<=pos+1e-3)on=c.i});
    cur.cells.forEach(function(el,i){el.classList.toggle('on',i===on)})}raf=requestAnimationFrame(draw)}
-function stop(){if(!cur)return;clearInterval(timer);cancelAnimationFrame(raf);var b=bus;b.gain.setTargetAtTime(0,ctx.currentTime,.06);setTimeout(function(){b.disconnect()},500);
+function stop(){if(!cur)return;clearInterval(timer);cancelAnimationFrame(raf);var b=bus,sr=cur.src;b.gain.setTargetAtTime(0,ctx.currentTime,.06);setTimeout(function(){if(sr)sr.stop();b.disconnect()},500);
   cur.btn.classList.remove('playing');cur.btn.querySelector('span').textContent='播放';cur.btn.setAttribute('aria-pressed','false');cur.cells.forEach(function(el){el.classList.remove('on')});cur=null;loops=[]}
 function start(card,o){if(!ctx)init();ctx.resume();bus=ctx.createGain();bus.gain.value=1;bus.connect(master);
   var btn=card.querySelector('.dplay');cur={id:card.dataset.demo,o:o,btn:btn,cells:[].slice.call(card.querySelectorAll('.cell')),next:ctx.currentTime+.08};
-  btn.classList.add('playing');btn.querySelector('span').textContent='停止';btn.setAttribute('aria-pressed','true');tick();timer=setInterval(tick,60);draw()}
+  btn.classList.add('playing');btn.querySelector('span').textContent='停止';btn.setAttribute('aria-pressed','true');
+  var me=cur,p=D[me.id].make(o),L=p.beats*60/(p.bpm||D[me.id].bpm),id=me.id+'-'+(({trading:1,motif:1,vamp:1})[me.id]?0:o);
+  function synth(){me.next=ctx.currentTime+.08;tick();timer=setInterval(tick,60);draw()}
+  if(!window.JZS){synth();return}
+  JZS.clip(ctx,id).then(function(b){if(cur!==me)return;if(!b){synth();return}
+    p.bpm=p.bpm||D[me.id].bpm;me.t0=ctx.currentTime+.05;me.len=L;me.p=p;bus.disconnect();bus.connect(ctx.destination);me.src=JZS.loop(ctx,b,L,me.t0,bus);draw()})}
 function setup(card){var id=card.dataset.demo;if(!D[id])return;var p=D[id].make(0),labs=p.labels||p.cells.map(function(c){return c.l}),box=card.querySelector('.cells');
   if(p.labels)box.classList.add('notes');box.innerHTML=labs.map(function(l){return '<span class="cell">'+l+'</span>'}).join('');
   function rebuild(o){var q=D[id].make(o),ls=q.labels||q.cells.map(function(c){return c.l});box.innerHTML=ls.map(function(l){return '<span class="cell">'+l+'</span>'}).join('')}
   var opts=[].slice.call(card.querySelectorAll('.opts button'));
   opts.forEach(function(b){b.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');
     var o=+b.dataset.o,was=cur&&cur.id===id;if(was)stop();rebuild(o);if(was)start(card,o)})});
+  if(window.JZS)['pointerenter','touchstart'].forEach(function(ev){card.addEventListener(ev,function(){var o=+(card.querySelector('.opts .on')||{dataset:{o:0}}).dataset.o;JZS.get(id+'-'+(({trading:1,motif:1,vamp:1})[id]?0:o)+'.mp3')},{passive:true})});
   card.querySelector('.dplay').addEventListener('click',function(){var o=+(card.querySelector('.opts .on')||{dataset:{o:0}}).dataset.o;if(cur&&cur.id===id){stop();return}stop();start(card,o)})}
 [].forEach.call(document.querySelectorAll('.demo'),setup);
 })();

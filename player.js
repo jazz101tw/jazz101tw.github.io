@@ -23,11 +23,14 @@
     bass[i].forEach(function(m,k){note(m,t+k*beat,beat*.95,.16,'triangle')});
     for(var k=0;k<4;k++){brush(t+k*beat);brush(t+k*beat+sw*.5+beat*.5)}}
   function loop(){var t=ctx.currentTime+.05,len=60/112*4;for(var i=0;i<4;i++)bar(t+i*len,i);timer=setTimeout(loop,len*4*1000-60)}
+  if(window.JZS)['pointerenter','touchstart'].forEach(function(e){btn.addEventListener(e,function(){JZS.get('home.mp3')},{passive:true})});
   btn.addEventListener('click',function(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.9;
       var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;master.disconnect();master.connect(lp);lp.connect(ctx.destination);}
     playing=!playing;
-    if(playing){ctx.resume();master.gain.setTargetAtTime(.9,ctx.currentTime,.05);loop();stage.classList.add('spin');btn.setAttribute('aria-pressed','true');btn.querySelector('span').textContent='停下來';btn.querySelector('path').setAttribute('d','M3 1.5h3v11H3zM8 1.5h3v11H8z');}
+    if(playing){ctx.resume();master.gain.setTargetAtTime(.9,ctx.currentTime,.05);var my=ctx;
+      if(window.JZS)JZS.clip(ctx,'home').then(function(b){if(!playing||ctx!==my)return;if(!b){loop();return}
+        master.disconnect();master.connect(ctx.destination);JZS.loop(ctx,b,60/112*16,ctx.currentTime+.05,master)});else loop();stage.classList.add('spin');btn.setAttribute('aria-pressed','true');btn.querySelector('span').textContent='停下來';btn.querySelector('path').setAttribute('d','M3 1.5h3v11H3zM8 1.5h3v11H8z');}
     else{clearTimeout(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.15);stage.classList.remove('spin');btn.setAttribute('aria-pressed','false');btn.querySelector('span').textContent='放一段二五一';btn.querySelector('path').setAttribute('d','M3 1.5v11l9-5.5z');
       setTimeout(function(){if(!playing){ctx.close();ctx=null}},600);}
   });

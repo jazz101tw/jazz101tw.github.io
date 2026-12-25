@@ -1,0 +1,10 @@
+爵士101 網站聲音出處
+
+snd/*.mp3（整段示範）
+  曲子由爵士101 編寫，用 Logic Pro 內建樂器（Studio Grand、Roots Upright、Speakeasy、Saxophone）錄成整段音樂。
+
+snd/s/*.mp3（單音，給會隨機出題的頁面）
+  鋼琴：Salamander Grand Piano, Alexander Holm, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ （截短、轉 MP3）
+  低音提琴：Otto Rubner double bass, D. Smolken / Karoryfer Samples, CC0
+  鼓：Virtuosity Drums, Versilian Studios / Karoryfer Samples, CC0
+  尼龍弦吉他：tonejs-instruments guitar-nylon（取自 Freesound 11573 quartertone「classicalguitar-multisampled」），CC BY 3.0（截短、轉 MP3）
