@@ -4,7 +4,7 @@ var RHY=window.RHY||[], BY={}; RHY.forEach(function(r){BY[r.id]=r});
 var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master=null, wet=null, bus=null;
 function F(m){return 440*Math.pow(2,(m-69)/12)}
 function init(){
-  ctx=new AC(); master=ctx.createGain(); master.gain.value=.9;
+  ctx=new AC(); master=ctx.createGain(); master.gain.value=window.JZS? .78:.9;
   var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=9000;
   var cp=ctx.createDynamicsCompressor(); cp.threshold.value=-14; cp.ratio.value=4;
   master.connect(lp); lp.connect(cp); cp.connect(ctx.destination);
