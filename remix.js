@@ -3,13 +3,14 @@
 var AC=window.AudioContext||window.webkitAudioContext, ctx=null, master=null, wet=null, bus=null;
 function F(m){return 440*Math.pow(2,(m-69)/12)}
 function init(){
-  ctx=new AC(); master=ctx.createGain(); master.gain.value=.9;
+  ctx=new AC(); master=ctx.createGain(); master.gain.value=window.JZS? .78:.9;
   var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=9000;
   var cp=ctx.createDynamicsCompressor(); cp.threshold.value=-14; cp.ratio.value=4;
   master.connect(lp); lp.connect(cp); cp.connect(ctx.destination);
   var cv=ctx.createConvolver(), len=ctx.sampleRate*1.6, ir=ctx.createBuffer(2,len,ctx.sampleRate);
   for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
   cv.buffer=ir; wet=ctx.createGain(); wet.gain.value=.13; wet.connect(cv); cv.connect(cp);
+  if(window.JZS)JZS.load(ctx);
 }
 function out(n){n.connect(bus); n.connect(wet)}
 var NB=null;function noiseBuf(){if(NB)return NB;var b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB=b}
@@ -48,6 +49,7 @@ var INS={
  shaker:function(t,m,d,v){noise(t,'highpass',6000,.7,v*.22,.045,.012)},
  swell:function(t,m,d,v){noise(t,'highpass',5000,.5,v*.45,d*.45,d*.55)}
 };
+if(window.JZS){JZS.preload();JZS.wrap(INS,function(){return ctx},out)}
 function E(a,i,b,n,d,v){a.push([i,b,n,d,v])}
 function chord(a,i,b,ns,d,v){ns.forEach(function(n,k){E(a,i,b+k*.004,n,d,v)})}
 /* ---- 換伴奏：同一段旋律，五種伴奏，播放中可以隨時切換（下一小節生效）。聲音引擎取自 rhythm.js ---- */

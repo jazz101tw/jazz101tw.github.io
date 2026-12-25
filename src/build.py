@@ -210,11 +210,14 @@ PLAYER = r"""
     bass[i].forEach(function(m,k){note(m,t+k*beat,beat*.95,.16,'triangle')});
     for(var k=0;k<4;k++){brush(t+k*beat);brush(t+k*beat+sw*.5+beat*.5)}}
   function loop(){var t=ctx.currentTime+.05,len=60/112*4;for(var i=0;i<4;i++)bar(t+i*len,i);timer=setTimeout(loop,len*4*1000-60)}
+  if(window.JZS)['pointerenter','touchstart'].forEach(function(e){btn.addEventListener(e,function(){JZS.get('home.mp3')},{passive:true})});
   btn.addEventListener('click',function(){
     if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.9;
       var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;master.disconnect();master.connect(lp);lp.connect(ctx.destination);}
     playing=!playing;
-    if(playing){ctx.resume();master.gain.setTargetAtTime(.9,ctx.currentTime,.05);loop();stage.classList.add('spin');btn.setAttribute('aria-pressed','true');btn.querySelector('span').textContent='停下來';btn.querySelector('path').setAttribute('d','M3 1.5h3v11H3zM8 1.5h3v11H8z');}
+    if(playing){ctx.resume();master.gain.setTargetAtTime(.9,ctx.currentTime,.05);var my=ctx;
+      if(window.JZS)JZS.clip(ctx,'home').then(function(b){if(!playing||ctx!==my)return;if(!b){loop();return}
+        master.disconnect();master.connect(ctx.destination);JZS.loop(ctx,b,60/112*16,ctx.currentTime+.05,master)});else loop();stage.classList.add('spin');btn.setAttribute('aria-pressed','true');btn.querySelector('span').textContent='停下來';btn.querySelector('path').setAttribute('d','M3 1.5h3v11H3zM8 1.5h3v11H8z');}
     else{clearTimeout(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.15);stage.classList.remove('spin');btn.setAttribute('aria-pressed','false');btn.querySelector('span').textContent='放一段二五一';btn.querySelector('path').setAttribute('d','M3 1.5v11l9-5.5z');
       setTimeout(function(){if(!playing){ctx.close();ctx=null}},600);}
   });
@@ -453,7 +456,7 @@ def nav(p, cur=''):
     return f'<div class="nav"><div class="in"><a class="brand" href="{p}index.html">爵士101</a><nav aria-label="網站導覽">{links}</nav></div></div>'
 
 def foot(p='', js=''):
-    return (f'<footer>爵士101 由 Jim 在台北整理。每篇故事都附出處，查不到的不寫；照片來自 Wikimedia Commons，作者與授權標在照片下方。聲音示範全部由瀏覽器現場合成。<br>'
+    return (f'<footer>爵士101 由 Jim 在台北整理。每篇故事都附出處，查不到的不寫；照片來自 Wikimedia Commons，作者與授權標在照片下方。聲音示範用 Logic Pro 的樂器錄成，單音取樣<a href="{p}snd/NOTICE.txt">出處在這裡</a>。<br>'
             f'一分鐘版在 Instagram <a href="{IG}" target="_blank" rel="noopener">@jazz101tw</a>。</footer>{js}</body></html>')
 
 def letter():
@@ -570,11 +573,13 @@ open(os.path.join(OUT, 'style.css'), 'w', encoding='utf-8').write(CSS + CSS2 + C
 open(os.path.join(OUT, 'player.js'), 'w', encoding='utf-8').write(PLAYER)
 shutil.copy(os.path.join(HERE, 'audio.js'), os.path.join(OUT, 'audio.js'))
 shutil.copy(os.path.join(HERE, 'rhythm.js'), os.path.join(OUT, 'rhythm.js'))
+shutil.copy(os.path.join(HERE, 'jzs.js'), os.path.join(OUT, 'jzs.js'))
+shutil.copytree(os.path.join(HERE, 'snd'), os.path.join(OUT, 'snd'), dirs_exist_ok=True)
 _rj_src = open(os.path.join(HERE, 'rhythm.js'), encoding='utf-8').read()
 _core = _rj_src[_rj_src.index('var AC='):_rj_src.index('/* ---- 九種節奏 ---- */')]
 open(os.path.join(OUT, 'remix.js'), 'w', encoding='utf-8').write('/* 爵士101 換伴奏（由 build.py 產生：聲音引擎取自 rhythm.js） */\n(function(){\n' + _core + open(os.path.join(HERE, 'remix_body.js'), encoding='utf-8').read() + '\n})();\n')
 open(os.path.join(OUT, 'harmony.js'), 'w', encoding='utf-8').write('/* 爵士101 和聲遊戲（由 build.py 產生：聲音引擎取自 rhythm.js） */\n(function(){\n' + _core + open(os.path.join(HERE, 'harmony_body.js'), encoding='utf-8').read() + '\n})();\n')
-AUD = lambda p: f'<script src="{p}audio.js"></script>'
+AUD = lambda p: f'<script src="{p}jzs.js"></script><script src="{p}audio.js"></script>'
 PW = os.environ.get('JAZZ_PAYWALL') == '1'   # 會員制試做版
 FREE_DEMOS = {'swing', 'blues', 'iivi'}
 def LOCK(p, what, short=False):
@@ -847,7 +852,7 @@ RPAGE = (HEAD.format(title='節奏遊戲｜爵士101', desc='爵士樂的九種�
   f'<div id="xbox" hidden><p id="xq"></p>{pbtn("xplay", "再聽一次")}<div id="xopts" class="xopts"></div><p id="xfb" aria-live="polite"></p><button class="btn2" id="xnext" hidden>下一題</button></div><div id="xend" hidden><b id="xendT"></b></div></section>'
   '<details class="latset"><summary>拍子總是對不上？</summary><p>藍牙耳機會讓聲音晚一點才到。系統已經自動扣掉一部分；如果你一直被判「晚了」，把這裡往右調，一直被判「早了」就往左。</p>'
   '<label>補償 <input type="range" id="lat" min="-100" max="250" step="10" value="0"> <output id="latv">0 ms</output></label></details></div>'
-  + letter() + f'<script>window.RHY={json.dumps(_rj, ensure_ascii=False)};</script><script src="rhythm.js"></script>' + foot())
+  + letter() + f'<script>window.RHY={json.dumps(_rj, ensure_ascii=False)};</script><script src="jzs.js"></script><script src="rhythm.js"></script>' + foot())
 W('', 'rhythm.html', RPAGE)
 RHMINI = ''.join(f'<a href="rhythm.html#{r["id"]}"><em>{r["n"]}</em><b>{e(r["name"])}</b></a>' for r in _rj)
 
@@ -871,7 +876,7 @@ XPAGE = (HEAD.format(title='換伴奏｜爵士101', desc='同一首歌，換和�
   f'<section class="sec exam"><h2>考考耳朵：這是哪一種伴奏？</h2><p class="lede">隨機挑一首歌、一種伴奏，你猜是哪一種。一共十題。</p>{pbtn("xstart", "開始考")}'
   f'<div id="xbox" hidden><p id="xq"></p>{pbtn("xplay", "再聽一次")}<div id="xopts" class="xopts"></div><p id="xfb" aria-live="polite"></p><button class="btn2" id="xnext" hidden>下一題</button></div><div id="xend" hidden><b id="xendT"></b></div></section>'
   '<p class="tot" style="margin-top:40px">聽出差別之後，去玩<a href="harmony.html" style="color:var(--brass)">和聲遊戲</a>，看這些和弦叫什麼名字。</p></div>'
-  + letter() + f'<script>window.SONGS={json.dumps(SONGS, ensure_ascii=False)};window.STY={json.dumps(STY, ensure_ascii=False)};window.HARM={json.dumps(HARM, ensure_ascii=False)};window.RHYS={json.dumps(RHYS, ensure_ascii=False)};window.PROGS={json.dumps(PROGS, ensure_ascii=False)};</script><script src="remix.js"></script>' + foot())
+  + letter() + f'<script>window.SONGS={json.dumps(SONGS, ensure_ascii=False)};window.STY={json.dumps(STY, ensure_ascii=False)};window.HARM={json.dumps(HARM, ensure_ascii=False)};window.RHYS={json.dumps(RHYS, ensure_ascii=False)};window.PROGS={json.dumps(PROGS, ensure_ascii=False)};</script><script src="jzs.js"></script><script src="remix.js"></script>' + foot())
 W('', 'remix.html', XPAGE)
 
 # ---------- 和聲遊戲 ----------
@@ -895,7 +900,7 @@ HPAGE = (HEAD.format(title='和聲遊戲｜爵士101', desc='沒學過樂理也�
   '<div id="hres" class="res" hidden><b id="hresT"></b><div class="dctl"><button class="dplay" id="hresN"></button><button class="btn2" id="hretry">再考一次</button></div></div></div>'
   '<div class="rs-more"><p><b>冷知識</b><span id="lvfact"></span></p><p><b>去聽</b><span id="lvsongs"></span></p><p id="lvep"></p></div>'
   '</div></div></section>' + HSTORY + '<p class="tot" style="margin-top:40px">也玩玩看<a href="rhythm.html" style="color:var(--brass)">節奏遊戲</a>：九種爵士節奏，跟著拍。</p></div>'
-  + letter() + f'<script>window.HAR={json.dumps(_hj, ensure_ascii=False)};</script><script src="harmony.js"></script>' + foot())
+  + letter() + f'<script>window.HAR={json.dumps(_hj, ensure_ascii=False)};</script><script src="jzs.js"></script><script src="harmony.js"></script>' + foot())
 W('', 'harmony.html', HPAGE)
 HMINI = ''.join(f'<a href="harmony.html#{r["id"]}"><em>{r["n"]}</em><b>{e(r["name"])}</b></a>' for r in _hj[:9])
 
@@ -1013,7 +1018,7 @@ index = HEAD.format(title='爵士101｜一分鐘講不完的爵士故事', desc=
     '<section class="sec"><h2>今天學一個詞。</h2><div class="today" id="today"><div><h3 id="tw"></h3><p id="tx"></p></div><div><button id="tn">換一個</button></div></div><a class="more-link" href="words.html">打開小辭典</a></section>' + \
     f'<section class="sec"><h2>開始聽，需要的東西不多。</h2><p class="lede">幾張唱片、一本書、一副能聽見貝斯的耳機。</p><div class="items">{shopmini}</div><a class="more-link" href="shop.html">看全部選品</a></section>' + \
     f'<section class="sec"><h2>正在寫的故事</h2><p class="lede">IG 上已經講過一分鐘版本，長篇陸續放上來。</p><ul class="soon">{soon}</ul></section></div>' + \
-    letter() + '<script src="player.js"></script>' + AUD('') + \
+    letter() + '<script src="jzs.js"></script><script src="player.js"></script><script src="audio.js"></script>' + \
     '<script>(function(){var W=' + wjs + ',i=Math.floor(Math.random()*W.length);function s(){var w=W[i%W.length];document.getElementById("tw").innerHTML=w[1]+"<small>"+w[2]+"</small>";document.getElementById("tx").textContent=w[3];document.getElementById("today").onclick=null}s();document.getElementById("tn").onclick=function(){i++;s()}})()</script>' + foot()
 W('', 'index.html', index)
 # 爵士百大歌單：獨立版面（Gemini 版型移植），原始檔 src/top100.html
